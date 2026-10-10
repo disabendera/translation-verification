@@ -1,0 +1,16 @@
+Snapshot: T0
+Validation: 2026-12-11 (Asia/Novosibirsk)
+Command: python run_tests.py
+
+test_ast_golden (test_project.FrontendTests.test_ast_golden) ... ok
+test_cli_frontend (test_project.FrontendTests.test_cli_frontend) ... ok
+test_desugaring_golden (test_project.FrontendTests.test_desugaring_golden) ... ok
+test_local_inference (test_project.FrontendTests.test_local_inference) ... ok
+test_semantic_errors (test_project.FrontendTests.test_semantic_errors) ... ok
+test_syntax_errors (test_project.FrontendTests.test_syntax_errors) ... ok
+test_tokens_golden (test_project.FrontendTests.test_tokens_golden) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.406s
+
+OK

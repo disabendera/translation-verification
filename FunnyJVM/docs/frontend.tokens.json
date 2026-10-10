@@ -1,0 +1,464 @@
+[
+  {
+    "kind": "FUNCTION",
+    "lexeme": "function",
+    "line": 1,
+    "col": 1
+  },
+  {
+    "kind": "IDENT",
+    "lexeme": "update",
+    "line": 1,
+    "col": 10
+  },
+  {
+    "kind": "(",
+    "lexeme": "(",
+    "line": 1,
+    "col": 16
+  },
+  {
+    "kind": "IDENT",
+    "lexeme": "a",
+    "line": 1,
+    "col": 17
+  },
+  {
+    "kind": ":",
+    "lexeme": ":",
+    "line": 1,
+    "col": 18
+  },
+  {
+    "kind": "IDENT",
+    "lexeme": "array",
+    "line": 1,
+    "col": 20
+  },
+  {
+    "kind": "<",
+    "lexeme": "<",
+    "line": 1,
+    "col": 25
+  },
+  {
+    "kind": "IDENT",
+    "lexeme": "int",
+    "line": 1,
+    "col": 26
+  },
+  {
+    "kind": ">",
+    "lexeme": ">",
+    "line": 1,
+    "col": 29
+  },
+  {
+    "kind": ")",
+    "lexeme": ")",
+    "line": 1,
+    "col": 30
+  },
+  {
+    "kind": "RETURNS",
+    "lexeme": "returns",
+    "line": 1,
+    "col": 32
+  },
+  {
+    "kind": "(",
+    "lexeme": "(",
+    "line": 1,
+    "col": 40
+  },
+  {
+    "kind": "IDENT",
+    "lexeme": "old",
+    "line": 1,
+    "col": 41
+  },
+  {
+    "kind": ":",
+    "lexeme": ":",
+    "line": 1,
+    "col": 44
+  },
+  {
+    "kind": "IDENT",
+    "lexeme": "int",
+    "line": 1,
+    "col": 46
+  },
+  {
+    "kind": ",",
+    "lexeme": ",",
+    "line": 1,
+    "col": 49
+  },
+  {
+    "kind": "IDENT",
+    "lexeme": "changed",
+    "line": 1,
+    "col": 51
+  },
+  {
+    "kind": ":",
+    "lexeme": ":",
+    "line": 1,
+    "col": 58
+  },
+  {
+    "kind": "IDENT",
+    "lexeme": "int",
+    "line": 1,
+    "col": 60
+  },
+  {
+    "kind": ")",
+    "lexeme": ")",
+    "line": 1,
+    "col": 63
+  },
+  {
+    "kind": "{",
+    "lexeme": "{",
+    "line": 1,
+    "col": 65
+  },
+  {
+    "kind": "IDENT",
+    "lexeme": "b",
+    "line": 2,
+    "col": 5
+  },
+  {
+    "kind": "=",
+    "lexeme": "=",
+    "line": 2,
+    "col": 7
+  },
+  {
+    "kind": "IDENT",
+    "lexeme": "a",
+    "line": 2,
+    "col": 9
+  },
+  {
+    "kind": ";",
+    "lexeme": ";",
+    "line": 2,
+    "col": 10
+  },
+  {
+    "kind": "IDENT",
+    "lexeme": "b",
+    "line": 3,
+    "col": 5
+  },
+  {
+    "kind": "[",
+    "lexeme": "[",
+    "line": 3,
+    "col": 6
+  },
+  {
+    "kind": "INT",
+    "lexeme": "0",
+    "line": 3,
+    "col": 7
+  },
+  {
+    "kind": "]",
+    "lexeme": "]",
+    "line": 3,
+    "col": 8
+  },
+  {
+    "kind": "=",
+    "lexeme": "=",
+    "line": 3,
+    "col": 10
+  },
+  {
+    "kind": "INT",
+    "lexeme": "99",
+    "line": 3,
+    "col": 12
+  },
+  {
+    "kind": ";",
+    "lexeme": ";",
+    "line": 3,
+    "col": 14
+  },
+  {
+    "kind": "IDENT",
+    "lexeme": "old",
+    "line": 4,
+    "col": 5
+  },
+  {
+    "kind": "=",
+    "lexeme": "=",
+    "line": 4,
+    "col": 9
+  },
+  {
+    "kind": "IDENT",
+    "lexeme": "a",
+    "line": 4,
+    "col": 11
+  },
+  {
+    "kind": "[",
+    "lexeme": "[",
+    "line": 4,
+    "col": 12
+  },
+  {
+    "kind": "INT",
+    "lexeme": "0",
+    "line": 4,
+    "col": 13
+  },
+  {
+    "kind": "]",
+    "lexeme": "]",
+    "line": 4,
+    "col": 14
+  },
+  {
+    "kind": ";",
+    "lexeme": ";",
+    "line": 4,
+    "col": 15
+  },
+  {
+    "kind": "IDENT",
+    "lexeme": "changed",
+    "line": 5,
+    "col": 5
+  },
+  {
+    "kind": "=",
+    "lexeme": "=",
+    "line": 5,
+    "col": 13
+  },
+  {
+    "kind": "IDENT",
+    "lexeme": "b",
+    "line": 5,
+    "col": 15
+  },
+  {
+    "kind": "[",
+    "lexeme": "[",
+    "line": 5,
+    "col": 16
+  },
+  {
+    "kind": "INT",
+    "lexeme": "0",
+    "line": 5,
+    "col": 17
+  },
+  {
+    "kind": "]",
+    "lexeme": "]",
+    "line": 5,
+    "col": 18
+  },
+  {
+    "kind": ";",
+    "lexeme": ";",
+    "line": 5,
+    "col": 19
+  },
+  {
+    "kind": "}",
+    "lexeme": "}",
+    "line": 6,
+    "col": 1
+  },
+  {
+    "kind": "FUNCTION",
+    "lexeme": "function",
+    "line": 8,
+    "col": 1
+  },
+  {
+    "kind": "IDENT",
+    "lexeme": "f",
+    "line": 8,
+    "col": 10
+  },
+  {
+    "kind": "(",
+    "lexeme": "(",
+    "line": 8,
+    "col": 11
+  },
+  {
+    "kind": "IDENT",
+    "lexeme": "x",
+    "line": 8,
+    "col": 12
+  },
+  {
+    "kind": ":",
+    "lexeme": ":",
+    "line": 8,
+    "col": 13
+  },
+  {
+    "kind": "IDENT",
+    "lexeme": "int",
+    "line": 8,
+    "col": 15
+  },
+  {
+    "kind": ")",
+    "lexeme": ")",
+    "line": 8,
+    "col": 18
+  },
+  {
+    "kind": "RETURNS",
+    "lexeme": "returns",
+    "line": 8,
+    "col": 20
+  },
+  {
+    "kind": "IDENT",
+    "lexeme": "r",
+    "line": 8,
+    "col": 28
+  },
+  {
+    "kind": ":",
+    "lexeme": ":",
+    "line": 8,
+    "col": 29
+  },
+  {
+    "kind": "IDENT",
+    "lexeme": "int",
+    "line": 8,
+    "col": 31
+  },
+  {
+    "kind": "{",
+    "lexeme": "{",
+    "line": 8,
+    "col": 35
+  },
+  {
+    "kind": "IDENT",
+    "lexeme": "old",
+    "line": 9,
+    "col": 5
+  },
+  {
+    "kind": ",",
+    "lexeme": ",",
+    "line": 9,
+    "col": 8
+  },
+  {
+    "kind": "IDENT",
+    "lexeme": "changed",
+    "line": 9,
+    "col": 10
+  },
+  {
+    "kind": "=",
+    "lexeme": "=",
+    "line": 9,
+    "col": 18
+  },
+  {
+    "kind": "IDENT",
+    "lexeme": "update",
+    "line": 9,
+    "col": 20
+  },
+  {
+    "kind": "(",
+    "lexeme": "(",
+    "line": 9,
+    "col": 26
+  },
+  {
+    "kind": "[",
+    "lexeme": "[",
+    "line": 9,
+    "col": 27
+  },
+  {
+    "kind": "IDENT",
+    "lexeme": "x",
+    "line": 9,
+    "col": 28
+  },
+  {
+    "kind": "]",
+    "lexeme": "]",
+    "line": 9,
+    "col": 29
+  },
+  {
+    "kind": ")",
+    "lexeme": ")",
+    "line": 9,
+    "col": 30
+  },
+  {
+    "kind": ";",
+    "lexeme": ";",
+    "line": 9,
+    "col": 31
+  },
+  {
+    "kind": "RETURN",
+    "lexeme": "return",
+    "line": 10,
+    "col": 5
+  },
+  {
+    "kind": "IDENT",
+    "lexeme": "old",
+    "line": 10,
+    "col": 12
+  },
+  {
+    "kind": "+",
+    "lexeme": "+",
+    "line": 10,
+    "col": 16
+  },
+  {
+    "kind": "IDENT",
+    "lexeme": "changed",
+    "line": 10,
+    "col": 18
+  },
+  {
+    "kind": ";",
+    "lexeme": ";",
+    "line": 10,
+    "col": 25
+  },
+  {
+    "kind": "}",
+    "lexeme": "}",
+    "line": 11,
+    "col": 1
+  },
+  {
+    "kind": "EOF",
+    "lexeme": "",
+    "line": 12,
+    "col": 1
+  }
+]

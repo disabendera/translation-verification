@@ -1,0 +1,47 @@
+program       ::= function+ EOF
+function      ::= "function" IDENT "(" params? ")" "returns" results requires? ensures? block
+params        ::= binding ("," binding)*
+binding       ::= IDENT ":" type
+type          ::= "int" | "array" "<" "int" ">"
+results       ::= binding ("," binding)* | "(" binding ("," binding)* ")"
+requires      ::= "requires" expr
+ensures       ::= "ensures" expr
+block         ::= "{" stmt* "}"
+stmt          ::= assignment | declaration | tuple_assign | if_stmt | while_stmt
+                | "return" expr ("," expr)* ";"
+                | "assert" expr ";" | "assume" expr ";" | block
+assignment    ::= IDENT ("[" expr "]")? "=" expr ";"
+declaration   ::= "var" IDENT (":" type)? "=" expr ";"
+tuple_assign  ::= (IDENT "," IDENT ("," IDENT)*
+                 | "(" IDENT ("," IDENT)* ")"
+                 | "var" IDENT "," IDENT ("," IDENT)*) "=" expr ";"
+if_stmt       ::= "if" "(" expr ")" block ("else" block)?
+while_stmt    ::= "while" "(" expr ")" ("invariant" expr)? block
+expr          ::= and_expr ("or" and_expr)*
+and_expr      ::= not_expr ("and" not_expr)*
+not_expr      ::= "not" not_expr | cmp_expr
+cmp_expr      ::= add_expr (("=="|"!="|"<"|"<="|">"|">=") add_expr)?
+add_expr      ::= mul_expr (("+"|"-") mul_expr)*
+mul_expr      ::= unary (("*"|"/") unary)*
+unary         ::= "-" unary | primary
+primary       ::= INT | "true" | "false" | IDENT ("(" args? ")")? indices
+                | "(" expr ("," expr)* ")" | "[" args? "]"
+indices       ::= ("[" expr "]")*
+args          ::= expr ("," expr)*
+
+IDENT: ASCII letters/underscore followed by letters/digits/underscore.
+INT: decimal digits; a preceding unary minus is supported.
+Whitespace and // line comments are skipped. Invalid characters are errors.
+
+Semantic constraints:
+- Only one-dimensional int arrays; index and values are int.
+- Tuple elements and all multiple function results are int.
+- Tuples are for packing, unpacking and returns, not scalar locals or comparisons.
+- Logical expressions are conditions/annotations, not bool data bindings.
+- Assignment target must be an identifier or a local array element.
+- Parameters are immutable; b=a; b[i]=v is permitted and functional.
+- len(array<int>) is the built-in array length operation.
+- All reachable reads must be definitely initialized.
+
+The course materials supplied single-result grammars. This project explicitly
+documents comma/parenthesis syntax for the specification's required multiple results.
