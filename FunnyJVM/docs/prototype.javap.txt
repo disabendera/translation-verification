@@ -1,0 +1,333 @@
+Classfile /D:/nsu/tv/lab2/FunnyJVM_stages/T1/FunnyJVM/build/prototype.class
+  Last modified 11 дек. 2026?г.; size 1290 bytes
+  SHA-256 checksum 5322c89e61f9b40feda5c7d1ed56d9e46d82c761deca550941a0c8f865373b85
+public final class prototype
+  minor version: 0
+  major version: 49
+  flags: (0x0031) ACC_PUBLIC, ACC_FINAL, ACC_SUPER
+  this_class: #2                          // prototype
+  super_class: #4                         // java/lang/Object
+  interfaces: 0, fields: 0, methods: 13, attributes: 0
+Constant pool:
+   #1 = Utf8               prototype
+   #2 = Class              #1             // prototype
+   #3 = Utf8               java/lang/Object
+   #4 = Class              #3             // java/lang/Object
+   #5 = Utf8               Code
+   #6 = Utf8               LineNumberTable
+   #7 = Utf8               arithmetic
+   #8 = Utf8               (I)I
+   #9 = Utf8               branch
+  #10 = Utf8               loop
+  #11 = Integer            2147483647
+  #12 = Utf8               overflow
+  #13 = Utf8               div
+  #14 = Utf8               (II)I
+  #15 = Utf8               pair
+  #16 = Utf8               (I)[I
+  #17 = Utf8               identity
+  #18 = Utf8               (LImmutableIntArray;)LImmutableIntArray;
+  #19 = Utf8               ImmutableIntArray
+  #20 = Class              #19            // ImmutableIntArray
+  #21 = Utf8               get
+  #22 = NameAndType        #21:#8         // get:(I)I
+  #23 = Methodref          #20.#22        // ImmutableIntArray.get:(I)I
+  #24 = Utf8               at
+  #25 = Utf8               (LImmutableIntArray;I)I
+  #26 = Utf8               length
+  #27 = Utf8               ()I
+  #28 = NameAndType        #26:#27        // length:()I
+  #29 = Methodref          #20.#28        // ImmutableIntArray.length:()I
+  #30 = Utf8               size
+  #31 = Utf8               (LImmutableIntArray;)I
+  #32 = Utf8               short_circuit
+  #33 = Utf8               optimized
+  #34 = Utf8               dead_div
+  #35 = Utf8               dead_read
+{
+  public static int arithmetic(int);
+    descriptor: (I)I
+    flags: (0x0009) ACC_PUBLIC, ACC_STATIC
+    Code:
+      stack=8, locals=4, args_size=1
+         0: iload         0
+         2: ineg
+         3: istore        1
+         5: iload         1
+         7: bipush        6
+         9: iadd
+        10: istore        2
+        12: iload         2
+        14: iconst_2
+        15: isub
+        16: istore        3
+        18: iload         3
+        20: ireturn
+      LineNumberTable:
+        line 1: 0
+        line 1: 5
+        line 1: 12
+        line 1: 18
+
+  public static int branch(int);
+    descriptor: (I)I
+    flags: (0x0009) ACC_PUBLIC, ACC_STATIC
+    Code:
+      stack=8, locals=1, args_size=1
+         0: iload         0
+         2: iconst_0
+         3: if_icmple     16
+         6: iload         0
+         8: iconst_5
+         9: if_icmple     14
+        12: iconst_2
+        13: ireturn
+        14: iconst_1
+        15: ireturn
+        16: iconst_m1
+        17: ireturn
+      LineNumberTable:
+        line 3: 0
+        line 4: 6
+        line 4: 12
+        line 4: 14
+        line 6: 16
+
+  public static int loop(int);
+    descriptor: (I)I
+    flags: (0x0009) ACC_PUBLIC, ACC_STATIC
+    Code:
+      stack=8, locals=5, args_size=1
+         0: iconst_0
+         1: istore        1
+         3: iconst_0
+         4: istore        2
+         6: iload         1
+         8: iload         0
+        10: if_icmpgt     37
+        13: iload         2
+        15: iload         1
+        17: iadd
+        18: istore        3
+        20: iload         3
+        22: istore        2
+        24: iload         1
+        26: iconst_1
+        27: iadd
+        28: istore        4
+        30: iload         4
+        32: istore        1
+        34: goto          6
+        37: iload         2
+        39: ireturn
+      LineNumberTable:
+        line 9: 0
+        line 10: 3
+        line 11: 6
+        line 11: 13
+        line 11: 20
+        line 11: 24
+        line 11: 30
+        line 8: 37
+
+  public static int overflow(int);
+    descriptor: (I)I
+    flags: (0x0009) ACC_PUBLIC, ACC_STATIC
+    Code:
+      stack=8, locals=3, args_size=1
+         0: iload         0
+         2: ldc_w         #11                 // int 2147483647
+         5: imul
+         6: istore        1
+         8: iload         1
+        10: istore        2
+        12: iload         2
+        14: ireturn
+      LineNumberTable:
+        line 16: 0
+        line 16: 8
+        line 16: 12
+
+  public static int div(int, int);
+    descriptor: (II)I
+    flags: (0x0009) ACC_PUBLIC, ACC_STATIC
+    Code:
+      stack=8, locals=3, args_size=2
+         0: iload         0
+         2: iload         1
+         4: idiv
+         5: istore        2
+         7: iload         2
+         9: ireturn
+      LineNumberTable:
+        line 18: 0
+        line 18: 7
+
+  public static int[] pair(int);
+    descriptor: (I)[I
+    flags: (0x0009) ACC_PUBLIC, ACC_STATIC
+    Code:
+      stack=8, locals=2, args_size=1
+         0: iload         0
+         2: iconst_1
+         3: iadd
+         4: istore        1
+         6: iconst_2
+         7: newarray       int
+         9: dup
+        10: iconst_0
+        11: iload         0
+        13: iastore
+        14: dup
+        15: iconst_1
+        16: iload         1
+        18: iastore
+        19: areturn
+      LineNumberTable:
+        line 19: 0
+        line 19: 6
+
+  public static ImmutableIntArray identity(ImmutableIntArray);
+    descriptor: (LImmutableIntArray;)LImmutableIntArray;
+    flags: (0x0009) ACC_PUBLIC, ACC_STATIC
+    Code:
+      stack=8, locals=1, args_size=1
+         0: aload         0
+         2: areturn
+      LineNumberTable:
+        line 20: 0
+
+  public static int at(ImmutableIntArray, int);
+    descriptor: (LImmutableIntArray;I)I
+    flags: (0x0009) ACC_PUBLIC, ACC_STATIC
+    Code:
+      stack=8, locals=3, args_size=2
+         0: aload         0
+         2: iload         1
+         4: invokevirtual #23                 // Method ImmutableIntArray.get:(I)I
+         7: istore        2
+         9: iload         2
+        11: ireturn
+      LineNumberTable:
+        line 21: 0
+        line 21: 9
+
+  public static int size(ImmutableIntArray);
+    descriptor: (LImmutableIntArray;)I
+    flags: (0x0009) ACC_PUBLIC, ACC_STATIC
+    Code:
+      stack=8, locals=2, args_size=1
+         0: aload         0
+         2: invokevirtual #29                 // Method ImmutableIntArray.length:()I
+         5: istore        1
+         7: iload         1
+         9: ireturn
+      LineNumberTable:
+        line 22: 0
+        line 22: 7
+
+  public static int short_circuit(int);
+    descriptor: (I)I
+    flags: (0x0009) ACC_PUBLIC, ACC_STATIC
+    Code:
+      stack=8, locals=5, args_size=1
+         0: iload         0
+         2: iconst_0
+         3: if_icmpeq     19
+         6: bipush        10
+         8: iload         0
+        10: idiv
+        11: istore        2
+        13: iload         2
+        15: iconst_0
+        16: if_icmple     25
+        19: iconst_1
+        20: istore        1
+        22: goto          28
+        25: iconst_0
+        26: istore        1
+        28: iload         0
+        30: iconst_0
+        31: if_icmpeq     58
+        34: bipush        10
+        36: iload         0
+        38: idiv
+        39: istore        3
+        41: iload         3
+        43: iconst_0
+        44: if_icmple     58
+        47: iload         1
+        49: bipush        10
+        51: iadd
+        52: istore        4
+        54: iload         4
+        56: istore        1
+        58: iload         1
+        60: ireturn
+      LineNumberTable:
+        line 24: 0
+        line 24: 6
+        line 24: 13
+        line 24: 19
+        line 24: 25
+        line 25: 28
+        line 25: 34
+        line 25: 41
+        line 25: 47
+        line 25: 54
+        line 23: 58
+
+  public static int optimized(int);
+    descriptor: (I)I
+    flags: (0x0009) ACC_PUBLIC, ACC_STATIC
+    Code:
+      stack=8, locals=5, args_size=1
+         0: iload         0
+         2: istore        2
+         4: iload         2
+         6: istore        3
+         8: iload         3
+        10: istore        1
+        12: iload         1
+        14: bipush        6
+        16: iadd
+        17: istore        4
+        19: iload         4
+        21: ireturn
+      LineNumberTable:
+        line 30: 0
+        line 30: 4
+        line 30: 8
+        line 31: 12
+        line 31: 19
+
+  public static int dead_div(int);
+    descriptor: (I)I
+    flags: (0x0009) ACC_PUBLIC, ACC_STATIC
+    Code:
+      stack=8, locals=2, args_size=1
+         0: iconst_1
+         1: iload         0
+         3: idiv
+         4: istore        1
+         6: bipush        7
+         8: ireturn
+      LineNumberTable:
+        line 33: 0
+        line 33: 6
+
+  public static int dead_read(ImmutableIntArray);
+    descriptor: (LImmutableIntArray;)I
+    flags: (0x0009) ACC_PUBLIC, ACC_STATIC
+    Code:
+      stack=8, locals=2, args_size=1
+         0: aload         0
+         2: bipush        100
+         4: invokevirtual #23                 // Method ImmutableIntArray.get:(I)I
+         7: istore        1
+         9: bipush        7
+        11: ireturn
+      LineNumberTable:
+        line 34: 0
+        line 34: 9
+}

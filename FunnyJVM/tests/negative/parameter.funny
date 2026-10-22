@@ -1,0 +1,4 @@
+function f(a: array<int>) returns r: int {
+    a[0] = 7;
+    r = a[0];
+}

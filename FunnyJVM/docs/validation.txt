@@ -1,16 +1,23 @@
-Snapshot: T0
+Snapshot: T1
 Validation: 2026-12-11 (Asia/Novosibirsk)
 Command: python run_tests.py
 
 test_ast_golden (test_project.FrontendTests.test_ast_golden) ... ok
+test_cfg_and_optimization (test_project.FrontendTests.test_cfg_and_optimization) ... ok
 test_cli_frontend (test_project.FrontendTests.test_cli_frontend) ... ok
 test_desugaring_golden (test_project.FrontendTests.test_desugaring_golden) ... ok
+test_initialization_errors (test_project.FrontendTests.test_initialization_errors) ... ok
 test_local_inference (test_project.FrontendTests.test_local_inference) ... ok
 test_semantic_errors (test_project.FrontendTests.test_semantic_errors) ... ok
 test_syntax_errors (test_project.FrontendTests.test_syntax_errors) ... ok
 test_tokens_golden (test_project.FrontendTests.test_tokens_golden) ... ok
+test_abi (test_project.JVMPrototypeTests.test_abi) ... ok
+test_cli (test_project.JVMPrototypeTests.test_cli) ... ok
+test_exceptions_all_optimizations (test_project.JVMPrototypeTests.test_exceptions_all_optimizations) ... ok
+test_results_all_optimizations (test_project.JVMPrototypeTests.test_results_all_optimizations) ... ok
+test_unimplemented_codegen (test_project.JVMPrototypeTests.test_unimplemented_codegen) ... ok
 
 ----------------------------------------------------------------------
-Ran 7 tests in 0.406s
+Ran 14 tests in 28.583s
 
 OK

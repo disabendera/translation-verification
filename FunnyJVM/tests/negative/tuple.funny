@@ -1,0 +1,8 @@
+function pair() returns (a: int, b: int) {
+    return 1, 2;
+}
+
+function f() returns r: int {
+    a, b, c = pair();
+    return a;
+}

@@ -1,0 +1,139 @@
+function arithmetic
+B0 -> -
+  IN: x$14; OUT: -
+  t1 = - x$14    [live-out: t1]
+  t3 = t1 + 6    [live-out: t3]
+  t5 = t3 - 2    [live-out: t5]
+  return t5    [live-out: -]
+
+function branch
+B0 -> B1, B4
+  IN: x$16; OUT: x$16
+  if x$16 <= 0 goto branch.L1    [live-out: x$16]
+B1 -> B2, B3
+  IN: x$16; OUT: -
+  if x$16 <= 5 goto branch.L2    [live-out: -]
+B2 -> -
+  IN: -; OUT: -
+  return 2    [live-out: -]
+B3 -> -
+  IN: -; OUT: -
+  branch.L2:    [live-out: -]
+  return 1    [live-out: -]
+B4 -> -
+  IN: -; OUT: -
+  branch.L1:    [live-out: -]
+  branch.L4:    [live-out: -]
+  return -1    [live-out: -]
+
+function loop
+B0 -> B1
+  IN: n$18; OUT: i$20, n$18, r$19
+  i$20 = 0    [live-out: i$20, n$18]
+  r$19 = 0    [live-out: i$20, n$18, r$19]
+B1 -> B2, B3
+  IN: i$20, n$18, r$19; OUT: i$20, n$18, r$19
+  loop.L1:    [live-out: i$20, n$18, r$19]
+  if i$20 > n$18 goto loop.L2    [live-out: i$20, n$18, r$19]
+B2 -> B1
+  IN: i$20, n$18, r$19; OUT: i$20, n$18, r$19
+  t1 = r$19 + i$20    [live-out: i$20, n$18, t1]
+  r$19 = t1    [live-out: i$20, n$18, r$19]
+  t2 = i$20 + 1    [live-out: n$18, r$19, t2]
+  i$20 = t2    [live-out: i$20, n$18, r$19]
+  goto loop.L1    [live-out: i$20, n$18, r$19]
+B3 -> -
+  IN: r$19; OUT: -
+  loop.L2:    [live-out: r$19]
+  return r$19    [live-out: -]
+
+function overflow
+B0 -> -
+  IN: x$21; OUT: -
+  t4 = x$21 * 2147483647    [live-out: t4]
+  t5 = t4    [live-out: t5]
+  return t5    [live-out: -]
+
+function div
+B0 -> -
+  IN: a$25, b$26; OUT: -
+  t1 = a$25 / b$26    [live-out: t1]
+  return t1    [live-out: -]
+
+function pair
+B0 -> -
+  IN: x$28; OUT: -
+  t1 = x$28 + 1    [live-out: t1, x$28]
+  return x$28 t1    [live-out: -]
+
+function identity
+B0 -> -
+  IN: a$31; OUT: -
+  return a$31    [live-out: -]
+
+function at
+B0 -> -
+  IN: a$33, i$34; OUT: -
+  t1 = a$33[i$34]    [live-out: t1]
+  return t1    [live-out: -]
+
+function size
+B0 -> -
+  IN: a$36; OUT: -
+  array_len a$36    [live-out: t1]
+  return t1    [live-out: -]
+
+function short_circuit
+B0 -> B1, B2
+  IN: x$38; OUT: x$38
+  if x$38 == 0 goto short_circuit.L2    [live-out: x$38]
+B1 -> B2, B3
+  IN: x$38; OUT: x$38
+  t1 = 10 / x$38    [live-out: t1, x$38]
+  if t1 <= 0 goto short_circuit.L1    [live-out: x$38]
+B2 -> B4
+  IN: x$38; OUT: r$39, x$38
+  short_circuit.L2:    [live-out: x$38]
+  r$39 = 1    [live-out: r$39, x$38]
+  goto short_circuit.L3    [live-out: r$39, x$38]
+B3 -> B4
+  IN: x$38; OUT: r$39, x$38
+  short_circuit.L1:    [live-out: x$38]
+  r$39 = 0    [live-out: r$39, x$38]
+B4 -> B5, B7
+  IN: r$39, x$38; OUT: r$39, x$38
+  short_circuit.L3:    [live-out: r$39, x$38]
+  if x$38 == 0 goto short_circuit.L4    [live-out: r$39, x$38]
+B5 -> B6, B7
+  IN: r$39, x$38; OUT: r$39
+  t2 = 10 / x$38    [live-out: r$39, t2]
+  if t2 <= 0 goto short_circuit.L4    [live-out: r$39]
+B6 -> B7
+  IN: r$39; OUT: r$39
+  t3 = r$39 + 10    [live-out: t3]
+  r$39 = t3    [live-out: r$39]
+B7 -> -
+  IN: r$39; OUT: -
+  short_circuit.L4:    [live-out: r$39]
+  return r$39    [live-out: -]
+
+function optimized
+B0 -> -
+  IN: x$40; OUT: -
+  t3 = x$40    [live-out: t3]
+  t4 = t3    [live-out: t4]
+  b$44 = t4    [live-out: b$44]
+  t5 = b$44 + 6    [live-out: t5]
+  return t5    [live-out: -]
+
+function dead_div
+B0 -> -
+  IN: x$45; OUT: -
+  t1 = 1 / x$45    [live-out: -]
+  return 7    [live-out: -]
+
+function dead_read
+B0 -> -
+  IN: a$48; OUT: -
+  t1 = a$48[100]    [live-out: -]
+  return 7    [live-out: -]

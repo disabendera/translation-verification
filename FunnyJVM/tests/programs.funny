@@ -1,0 +1,144 @@
+function arithmetic(x: int) returns r: int {
+    return -x + 2 * 3 - 7 / 3;
+}
+
+function overflow(x: int) returns r: int {
+    var a = 2147483647 + 1;
+    var b = -2147483648 / -1;
+    return a + b + x * 2147483647;
+}
+
+function branch(x: int) returns r: int {
+    if (x > 0) {
+        if (x > 5) { return 2; } else { return 1; }
+    } else { r = -1; }
+    return r;
+}
+
+function loop(n: int) returns r: int {
+    var i = 0;
+    r = 0;
+    while (i <= n) invariant i >= 0 {
+        r = r + i;
+        i = i + 1;
+    }
+}
+
+function fact(n: int) returns r: int {
+    if (n <= 1) { return 1; }
+    return n * fact(n - 1);
+}
+
+function even(n: int) returns r: int {
+    if (n == 0) { return 1; }
+    return odd(n - 1);
+}
+
+function odd(n: int) returns r: int {
+    if (n == 0) { return 0; }
+    return even(n - 1);
+}
+
+function triple(x: int) returns a: int, b: int, c: int {
+    return x, x + 1, x + 2;
+}
+
+function forward(x: int) returns (a: int, b: int, c: int) {
+    return triple(x);
+}
+
+function unpack(x: int) returns r: int {
+    var a, b, c = triple(x);
+    (a, b) = (b, a);
+    return a * 100 + b * 10 + c;
+}
+
+function arrays(a: array<int>) returns (old: int, changed: int, size: int) {
+    b = a;
+    c = b;
+    b[0] = b[0] + 10;
+    old = c[0] + a[0];
+    changed = b[0];
+    size = len(b);
+}
+
+function make_array(x: int) returns a: array<int> {
+    return [x, x + 1, x + 2];
+}
+
+function arrays_equal(x: int) returns r: int {
+    a = make_array(x);
+    b = [x, x + 1, x + 2];
+    if (a == b and not (a != b)) { return 1; }
+    return 0;
+}
+
+function empty() returns a: array<int> {
+    return [];
+}
+
+function short_circuit(x: int) returns r: int {
+    if (x == 0 or 10 / x > 0) { r = 1; } else { r = 0; }
+    if (x != 0 and 10 / x > 0) { r = r + 10; }
+}
+
+function annotations(x: int) returns r: int
+requires x > 100
+ensures r < 0
+{
+    assert 1 / 0 == 0;
+    assume false;
+    r = x;
+}
+
+function shadow(x: int) returns r: int {
+    var t1 = x;
+    { var x = 4; x = x + 1; t1 = t1 + x; }
+    return t1;
+}
+
+function div(a: int, b: int) returns r: int {
+    return a / b;
+}
+
+function at(a: array<int>, i: int) returns r: int {
+    return a[i];
+}
+
+function set(a: array<int>, i: int) returns r: int {
+    b = a;
+    b[i] = 4;
+    return 9;
+}
+
+function dead_div(x: int) returns r: int {
+    unused = 1 / x;
+    return 7;
+}
+
+function dead_read(a: array<int>) returns r: int {
+    unused = a[100];
+    return 7;
+}
+
+function dead_call(x: int) returns r: int {
+    unused = div(1, x);
+    return 7;
+}
+
+function compare(x: int, y: int) returns (a: int, b: int, c: int, d: int, e: int, f: int) {
+    a = 0; b = 0; c = 0; d = 0; e = 0; f = 0;
+    if (x == y) { a = 1; }
+    if (x != y) { b = 1; }
+    if (x < y) { c = 1; }
+    if (x <= y) { d = 1; }
+    if (x > y) { e = 1; }
+    if (x >= y) { f = 1; }
+}
+
+function optimized(x: int) returns r: int {
+    a = 2 * 3;
+    unused = x + 17;
+    b = x * 1 + 0;
+    return b + a;
+}
