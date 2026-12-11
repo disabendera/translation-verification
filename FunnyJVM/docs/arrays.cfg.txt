@@ -1,0 +1,23 @@
+function update
+B0 -> -
+  IN: a$3; OUT: -
+  b$6 = a$3    [live-out: a$3, b$6]
+  array_with b$6 0 99    [live-out: a$3, t1]
+  b$6 = t1    [live-out: a$3, b$6]
+  t2 = a$3[0]    [live-out: b$6, t2]
+  old$4 = t2    [live-out: b$6, old$4]
+  t3 = b$6[0]    [live-out: old$4, t3]
+  changed$5 = t3    [live-out: changed$5, old$4]
+  return old$4 changed$5    [live-out: -]
+
+function f
+B0 -> -
+  IN: x$7; OUT: -
+  array_new x$7    [live-out: t1]
+  t2 = call update(t1)    [live-out: t2]
+  tuple_get t2 0    [live-out: t2, t3]
+  tuple_get t2 1    [live-out: t3, t4]
+  old$9 = t3    [live-out: old$9, t4]
+  changed$10 = t4    [live-out: changed$10, old$9]
+  t5 = old$9 + changed$10    [live-out: t5]
+  return t5    [live-out: -]

@@ -119,6 +119,7 @@ def emit_class(program, class_name):
     code_name = pool.utf('Code')
     line_name = pool.utf('LineNumberTable')
     methods = []
+    functions = {f.name: f for f in program.functions}
     for function in program.functions:
         values = list(function.params)
         values += sorted(function.values() - set(values), key=lambda v: (v.name, v.kind))
@@ -197,12 +198,32 @@ def emit_class(program, class_name):
                 else:
                     load(args[0])
                     code.branch(0x99 if ins.operator == 'not' else 0x9a, ins.target)
-            elif op in {'load_index', 'array_len'}:
+            elif op == 'call':
                 for value in args:
                     load(value)
-                method, desc = ('get', '(I)I') if op == 'load_index' else ('length', '()I')
-                code.invoke('ImmutableIntArray', method, desc)
+                code.invoke(class_name, ins.callee, signature(functions[ins.callee]), static=True)
                 store(ins.dst)
+            elif op in {'array_new', 'tuple_new'}:
+                array(args)
+                if op == 'array_new':
+                    code.invoke('ImmutableIntArray', 'of', '([I)LImmutableIntArray;', static=True)
+                store(ins.dst)
+            elif op in {'load_index', 'array_with', 'array_len', 'tuple_get'}:
+                for value in args:
+                    load(value)
+                if op == 'tuple_get':
+                    code.emit(0x2e)
+                else:
+                    method, desc = {
+                        'load_index': ('get', '(I)I'),
+                        'array_with': ('with', '(II)LImmutableIntArray;'),
+                        'array_len': ('length', '()I'),
+                    }[op]
+                    code.invoke('ImmutableIntArray', method, desc)
+                store(ins.dst)
+            elif op == 'return_tuple':
+                load(args[0])
+                code.emit(0xb0)
             elif op == 'return':
                 if len(function.results) > 1:
                     array(args)
@@ -210,12 +231,10 @@ def emit_class(program, class_name):
                     load(args[0])
                 code.emit(0xac if function.return_type == 'int' else 0xb0)
             else:
-                pos = ins.position
-                where = f'{pos.line}:{pos.col}' if pos else '?:?'
-                raise ValueError(f'not implemented in T1: {op} at {where}')
+                raise ValueError(f'unsupported JVM instruction {op}')
         data = code.finish()
         line_data = u2(len(lines)) + b''.join(u2(offset) + u2(line) for offset, line in lines)
-        max_stack = 8
+        max_stack = max([8] + [len(i.args) + 4 for i in function.instructions if i.op == 'call'])
         body = u2(max_stack) + u2(len(slots)) + u4(len(data)) + data + u2(0)
         body += u2(1) + u2(line_name) + u4(len(line_data)) + line_data
         methods.append(u2(0x0009) + u2(pool.utf(function.name)) + u2(pool.utf(signature(function)))

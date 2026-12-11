@@ -1,0 +1,11 @@
+function update(a: array<int>) returns (old: int, changed: int) {
+    b = a;
+    b[0] = 99;
+    old = a[0];
+    changed = b[0];
+}
+
+function f(x: int) returns r: int {
+    old, changed = update([x]);
+    return old + changed;
+}

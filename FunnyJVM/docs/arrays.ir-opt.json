@@ -1,0 +1,386 @@
+{
+  "version": 1,
+  "functions": [
+    {
+      "name": "update",
+      "params": [
+        {
+          "kind": "var",
+          "type": "array<int>",
+          "name": "a$3"
+        }
+      ],
+      "results": [
+        {
+          "kind": "var",
+          "type": "int",
+          "name": "old$4"
+        },
+        {
+          "kind": "var",
+          "type": "int",
+          "name": "changed$5"
+        }
+      ],
+      "contracts": {},
+      "instructions": [
+        {
+          "op": "copy",
+          "dst": {
+            "kind": "var",
+            "type": "array<int>",
+            "name": "b$6"
+          },
+          "args": [
+            {
+              "kind": "var",
+              "type": "array<int>",
+              "name": "a$3"
+            }
+          ],
+          "position": {
+            "line": 2,
+            "col": 5
+          }
+        },
+        {
+          "op": "array_with",
+          "dst": {
+            "kind": "temp",
+            "type": "array<int>",
+            "name": "t1"
+          },
+          "args": [
+            {
+              "kind": "var",
+              "type": "array<int>",
+              "name": "b$6"
+            },
+            {
+              "kind": "const",
+              "type": "int",
+              "value": 0
+            },
+            {
+              "kind": "const",
+              "type": "int",
+              "value": 99
+            }
+          ],
+          "position": {
+            "line": 3,
+            "col": 6
+          }
+        },
+        {
+          "op": "copy",
+          "dst": {
+            "kind": "var",
+            "type": "array<int>",
+            "name": "b$6"
+          },
+          "args": [
+            {
+              "kind": "temp",
+              "type": "array<int>",
+              "name": "t1"
+            }
+          ],
+          "position": {
+            "line": 3,
+            "col": 5
+          }
+        },
+        {
+          "op": "load_index",
+          "dst": {
+            "kind": "temp",
+            "type": "int",
+            "name": "t2"
+          },
+          "args": [
+            {
+              "kind": "var",
+              "type": "array<int>",
+              "name": "a$3"
+            },
+            {
+              "kind": "const",
+              "type": "int",
+              "value": 0
+            }
+          ],
+          "position": {
+            "line": 4,
+            "col": 12
+          }
+        },
+        {
+          "op": "copy",
+          "dst": {
+            "kind": "var",
+            "type": "int",
+            "name": "old$4"
+          },
+          "args": [
+            {
+              "kind": "temp",
+              "type": "int",
+              "name": "t2"
+            }
+          ],
+          "position": {
+            "line": 4,
+            "col": 5
+          }
+        },
+        {
+          "op": "load_index",
+          "dst": {
+            "kind": "temp",
+            "type": "int",
+            "name": "t3"
+          },
+          "args": [
+            {
+              "kind": "var",
+              "type": "array<int>",
+              "name": "b$6"
+            },
+            {
+              "kind": "const",
+              "type": "int",
+              "value": 0
+            }
+          ],
+          "position": {
+            "line": 5,
+            "col": 16
+          }
+        },
+        {
+          "op": "copy",
+          "dst": {
+            "kind": "var",
+            "type": "int",
+            "name": "changed$5"
+          },
+          "args": [
+            {
+              "kind": "temp",
+              "type": "int",
+              "name": "t3"
+            }
+          ],
+          "position": {
+            "line": 5,
+            "col": 5
+          }
+        },
+        {
+          "op": "return",
+          "args": [
+            {
+              "kind": "var",
+              "type": "int",
+              "name": "old$4"
+            },
+            {
+              "kind": "var",
+              "type": "int",
+              "name": "changed$5"
+            }
+          ],
+          "position": {
+            "line": 1,
+            "col": 10
+          }
+        }
+      ]
+    },
+    {
+      "name": "f",
+      "params": [
+        {
+          "kind": "var",
+          "type": "int",
+          "name": "x$7"
+        }
+      ],
+      "results": [
+        {
+          "kind": "var",
+          "type": "int",
+          "name": "r$8"
+        }
+      ],
+      "contracts": {},
+      "instructions": [
+        {
+          "op": "array_new",
+          "dst": {
+            "kind": "temp",
+            "type": "array<int>",
+            "name": "t1"
+          },
+          "args": [
+            {
+              "kind": "var",
+              "type": "int",
+              "name": "x$7"
+            }
+          ],
+          "position": {
+            "line": 9,
+            "col": 27
+          }
+        },
+        {
+          "op": "call",
+          "dst": {
+            "kind": "temp",
+            "type": "tuple<int,int>",
+            "name": "t2"
+          },
+          "args": [
+            {
+              "kind": "temp",
+              "type": "array<int>",
+              "name": "t1"
+            }
+          ],
+          "callee": "update",
+          "position": {
+            "line": 9,
+            "col": 20
+          }
+        },
+        {
+          "op": "tuple_get",
+          "dst": {
+            "kind": "temp",
+            "type": "int",
+            "name": "t3"
+          },
+          "args": [
+            {
+              "kind": "temp",
+              "type": "tuple<int,int>",
+              "name": "t2"
+            },
+            {
+              "kind": "const",
+              "type": "int",
+              "value": 0
+            }
+          ],
+          "position": {
+            "line": 9,
+            "col": 5
+          }
+        },
+        {
+          "op": "tuple_get",
+          "dst": {
+            "kind": "temp",
+            "type": "int",
+            "name": "t4"
+          },
+          "args": [
+            {
+              "kind": "temp",
+              "type": "tuple<int,int>",
+              "name": "t2"
+            },
+            {
+              "kind": "const",
+              "type": "int",
+              "value": 1
+            }
+          ],
+          "position": {
+            "line": 9,
+            "col": 5
+          }
+        },
+        {
+          "op": "copy",
+          "dst": {
+            "kind": "var",
+            "type": "int",
+            "name": "old$9"
+          },
+          "args": [
+            {
+              "kind": "temp",
+              "type": "int",
+              "name": "t3"
+            }
+          ],
+          "position": {
+            "line": 9,
+            "col": 5
+          }
+        },
+        {
+          "op": "copy",
+          "dst": {
+            "kind": "var",
+            "type": "int",
+            "name": "changed$10"
+          },
+          "args": [
+            {
+              "kind": "temp",
+              "type": "int",
+              "name": "t4"
+            }
+          ],
+          "position": {
+            "line": 9,
+            "col": 5
+          }
+        },
+        {
+          "op": "binop",
+          "dst": {
+            "kind": "temp",
+            "type": "int",
+            "name": "t5"
+          },
+          "args": [
+            {
+              "kind": "var",
+              "type": "int",
+              "name": "old$9"
+            },
+            {
+              "kind": "var",
+              "type": "int",
+              "name": "changed$10"
+            }
+          ],
+          "operator": "+",
+          "position": {
+            "line": 10,
+            "col": 16
+          }
+        },
+        {
+          "op": "return",
+          "args": [
+            {
+              "kind": "temp",
+              "type": "int",
+              "name": "t5"
+            }
+          ],
+          "position": {
+            "line": 10,
+            "col": 5
+          }
+        }
+      ]
+    }
+  ]
+}

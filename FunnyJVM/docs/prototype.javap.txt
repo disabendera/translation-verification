@@ -1,4 +1,4 @@
-Classfile /D:/nsu/tv/lab2/FunnyJVM_stages/T1/FunnyJVM/build/prototype.class
+Classfile /D:/nsu/tv/lab2/FunnyJVM_stages/Final/FunnyJVM/build/prototype.class
   Last modified 11 дек. 2026?г.; size 1290 bytes
   SHA-256 checksum 5322c89e61f9b40feda5c7d1ed56d9e46d82c761deca550941a0c8f865373b85
 public final class prototype

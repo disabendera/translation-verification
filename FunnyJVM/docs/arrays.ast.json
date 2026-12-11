@@ -1,0 +1,196 @@
+{
+  "kind": "Program",
+  "functions": [
+    {
+      "kind": "Function",
+      "name": "update",
+      "params": [
+        {
+          "kind": "Binding",
+          "name": "a",
+          "declared_type": "array<int>"
+        }
+      ],
+      "returns": [
+        {
+          "kind": "Binding",
+          "name": "old",
+          "declared_type": "int"
+        },
+        {
+          "kind": "Binding",
+          "name": "changed",
+          "declared_type": "int"
+        }
+      ],
+      "requires": null,
+      "ensures": null,
+      "body": {
+        "kind": "Block",
+        "stmts": [
+          {
+            "kind": "Assign",
+            "target": {
+              "kind": "Ident",
+              "type": "array<int>",
+              "name": "b"
+            },
+            "value": {
+              "kind": "Ident",
+              "type": "array<int>",
+              "name": "a"
+            }
+          },
+          {
+            "kind": "Assign",
+            "target": {
+              "kind": "Ident",
+              "type": "array<int>",
+              "name": "b"
+            },
+            "value": {
+              "kind": "ArrayUpdate",
+              "type": "array<int>",
+              "base": {
+                "kind": "Ident",
+                "type": "array<int>",
+                "name": "b"
+              },
+              "index": {
+                "kind": "Int",
+                "type": "int",
+                "value": 0
+              },
+              "value": {
+                "kind": "Int",
+                "type": "int",
+                "value": 99
+              }
+            }
+          },
+          {
+            "kind": "Assign",
+            "target": {
+              "kind": "Ident",
+              "type": "int",
+              "name": "old"
+            },
+            "value": {
+              "kind": "ArrayIndex",
+              "type": "int",
+              "base": {
+                "kind": "Ident",
+                "type": "array<int>",
+                "name": "a"
+              },
+              "index": {
+                "kind": "Int",
+                "type": "int",
+                "value": 0
+              }
+            }
+          },
+          {
+            "kind": "Assign",
+            "target": {
+              "kind": "Ident",
+              "type": "int",
+              "name": "changed"
+            },
+            "value": {
+              "kind": "ArrayIndex",
+              "type": "int",
+              "base": {
+                "kind": "Ident",
+                "type": "array<int>",
+                "name": "b"
+              },
+              "index": {
+                "kind": "Int",
+                "type": "int",
+                "value": 0
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "kind": "Function",
+      "name": "f",
+      "params": [
+        {
+          "kind": "Binding",
+          "name": "x",
+          "declared_type": "int"
+        }
+      ],
+      "returns": [
+        {
+          "kind": "Binding",
+          "name": "r",
+          "declared_type": "int"
+        }
+      ],
+      "requires": null,
+      "ensures": null,
+      "body": {
+        "kind": "Block",
+        "stmts": [
+          {
+            "kind": "TupleAssign",
+            "targets": [
+              {
+                "kind": "Ident",
+                "type": "int",
+                "name": "old"
+              },
+              {
+                "kind": "Ident",
+                "type": "int",
+                "name": "changed"
+              }
+            ],
+            "value": {
+              "kind": "Call",
+              "type": "tuple<int,int>",
+              "name": "update",
+              "args": [
+                {
+                  "kind": "ArrayLiteral",
+                  "type": "array<int>",
+                  "items": [
+                    {
+                      "kind": "Ident",
+                      "type": "int",
+                      "name": "x"
+                    }
+                  ]
+                }
+              ]
+            },
+            "declare": false
+          },
+          {
+            "kind": "Return",
+            "expr": {
+              "kind": "BinaryOp",
+              "type": "int",
+              "op": "+",
+              "left": {
+                "kind": "Ident",
+                "type": "int",
+                "name": "old"
+              },
+              "right": {
+                "kind": "Ident",
+                "type": "int",
+                "name": "changed"
+              }
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

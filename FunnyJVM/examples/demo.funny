@@ -1,0 +1,46 @@
+function factorial(n: int) returns r: int
+requires n >= 0
+ensures r > 0
+{
+    if (n <= 1) { return 1; }
+    return n * factorial(n - 1);
+}
+
+function sum(a: array<int>) returns r: int {
+    i = 0;
+    r = 0;
+    while (i < len(a)) invariant i >= 0 and i <= len(a) {
+        r = r + a[i];
+        i = i + 1;
+    }
+}
+
+function pair(x: int) returns (a: int, b: int) {
+    a = x;
+    b = x + 1;
+}
+
+function unpack(x: int) returns r: int {
+    a, b = pair(x);
+    return a * 10 + b;
+}
+
+function update(a: array<int>) returns (old: int, changed: int) {
+    b = a;
+    b[0] = 99;
+    old = a[0];
+    changed = b[0];
+}
+
+function literal() returns r: int {
+    a = [3, 5, 7];
+    return sum(a);
+}
+
+function divide(a: int, b: int) returns r: int {
+    return a / b;
+}
+
+function at(a: array<int>, i: int) returns r: int {
+    return a[i];
+}

@@ -1,0 +1,313 @@
+Classfile /D:/nsu/tv/lab2/FunnyJVM_stages/Final/FunnyJVM/build/demo.class
+  Last modified 11 дек. 2026?г.; size 1146 bytes
+  SHA-256 checksum 2d44f81082c20c9b5abe5147f229b4d8c1175a34e5fd38ccd1e6fd43716d53ee
+public final class demo
+  minor version: 0
+  major version: 49
+  flags: (0x0031) ACC_PUBLIC, ACC_FINAL, ACC_SUPER
+  this_class: #2                          // demo
+  super_class: #4                         // java/lang/Object
+  interfaces: 0, fields: 0, methods: 8, attributes: 0
+Constant pool:
+   #1 = Utf8               demo
+   #2 = Class              #1             // demo
+   #3 = Utf8               java/lang/Object
+   #4 = Class              #3             // java/lang/Object
+   #5 = Utf8               Code
+   #6 = Utf8               LineNumberTable
+   #7 = Utf8               factorial
+   #8 = Utf8               (I)I
+   #9 = NameAndType        #7:#8          // factorial:(I)I
+  #10 = Methodref          #2.#9          // demo.factorial:(I)I
+  #11 = Utf8               ImmutableIntArray
+  #12 = Class              #11            // ImmutableIntArray
+  #13 = Utf8               length
+  #14 = Utf8               ()I
+  #15 = NameAndType        #13:#14        // length:()I
+  #16 = Methodref          #12.#15        // ImmutableIntArray.length:()I
+  #17 = Utf8               get
+  #18 = NameAndType        #17:#8         // get:(I)I
+  #19 = Methodref          #12.#18        // ImmutableIntArray.get:(I)I
+  #20 = Utf8               sum
+  #21 = Utf8               (LImmutableIntArray;)I
+  #22 = Utf8               pair
+  #23 = Utf8               (I)[I
+  #24 = NameAndType        #22:#23        // pair:(I)[I
+  #25 = Methodref          #2.#24         // demo.pair:(I)[I
+  #26 = Utf8               unpack
+  #27 = Utf8               with
+  #28 = Utf8               (II)LImmutableIntArray;
+  #29 = NameAndType        #27:#28        // with:(II)LImmutableIntArray;
+  #30 = Methodref          #12.#29        // ImmutableIntArray.with:(II)LImmutableIntArray;
+  #31 = Utf8               update
+  #32 = Utf8               (LImmutableIntArray;)[I
+  #33 = Utf8               of
+  #34 = Utf8               ([I)LImmutableIntArray;
+  #35 = NameAndType        #33:#34        // of:([I)LImmutableIntArray;
+  #36 = Methodref          #12.#35        // ImmutableIntArray.of:([I)LImmutableIntArray;
+  #37 = NameAndType        #20:#21        // sum:(LImmutableIntArray;)I
+  #38 = Methodref          #2.#37         // demo.sum:(LImmutableIntArray;)I
+  #39 = Utf8               literal
+  #40 = Utf8               divide
+  #41 = Utf8               (II)I
+  #42 = Utf8               at
+  #43 = Utf8               (LImmutableIntArray;I)I
+{
+  public static int factorial(int);
+    descriptor: (I)I
+    flags: (0x0009) ACC_PUBLIC, ACC_STATIC
+    Code:
+      stack=8, locals=4, args_size=1
+         0: iload         0
+         2: iconst_1
+         3: if_icmpgt     8
+         6: iconst_1
+         7: ireturn
+         8: iload         0
+        10: iconst_1
+        11: isub
+        12: istore        1
+        14: iload         1
+        16: invokestatic  #10                 // Method factorial:(I)I
+        19: istore        2
+        21: iload         0
+        23: iload         2
+        25: imul
+        26: istore        3
+        28: iload         3
+        30: ireturn
+      LineNumberTable:
+        line 5: 0
+        line 5: 6
+        line 6: 8
+        line 6: 14
+        line 6: 21
+        line 6: 28
+
+  public static int sum(ImmutableIntArray);
+    descriptor: (LImmutableIntArray;)I
+    flags: (0x0009) ACC_PUBLIC, ACC_STATIC
+    Code:
+      stack=8, locals=7, args_size=1
+         0: iconst_0
+         1: istore        1
+         3: iconst_0
+         4: istore        2
+         6: aload         0
+         8: invokevirtual #16                 // Method ImmutableIntArray.length:()I
+        11: istore        3
+        13: iload         1
+        15: iload         3
+        17: if_icmpge     53
+        20: aload         0
+        22: iload         1
+        24: invokevirtual #19                 // Method ImmutableIntArray.get:(I)I
+        27: istore        4
+        29: iload         2
+        31: iload         4
+        33: iadd
+        34: istore        5
+        36: iload         5
+        38: istore        2
+        40: iload         1
+        42: iconst_1
+        43: iadd
+        44: istore        6
+        46: iload         6
+        48: istore        1
+        50: goto          6
+        53: iload         2
+        55: ireturn
+      LineNumberTable:
+        line 10: 0
+        line 11: 3
+        line 12: 6
+        line 12: 13
+        line 13: 20
+        line 13: 29
+        line 13: 36
+        line 14: 40
+        line 14: 46
+        line 9: 53
+
+  public static int[] pair(int);
+    descriptor: (I)[I
+    flags: (0x0009) ACC_PUBLIC, ACC_STATIC
+    Code:
+      stack=8, locals=4, args_size=1
+         0: iload         0
+         2: istore        1
+         4: iload         0
+         6: iconst_1
+         7: iadd
+         8: istore        3
+        10: iload         3
+        12: istore        2
+        14: iconst_2
+        15: newarray       int
+        17: dup
+        18: iconst_0
+        19: iload         1
+        21: iastore
+        22: dup
+        23: iconst_1
+        24: iload         2
+        26: iastore
+        27: areturn
+      LineNumberTable:
+        line 19: 0
+        line 20: 4
+        line 20: 10
+        line 18: 14
+
+  public static int unpack(int);
+    descriptor: (I)I
+    flags: (0x0009) ACC_PUBLIC, ACC_STATIC
+    Code:
+      stack=8, locals=8, args_size=1
+         0: iload         0
+         2: invokestatic  #25                 // Method pair:(I)[I
+         5: astore        3
+         7: aload         3
+         9: iconst_0
+        10: iaload
+        11: istore        4
+        13: aload         3
+        15: iconst_1
+        16: iaload
+        17: istore        5
+        19: iload         4
+        21: istore        1
+        23: iload         5
+        25: istore        2
+        27: iload         1
+        29: bipush        10
+        31: imul
+        32: istore        6
+        34: iload         6
+        36: iload         2
+        38: iadd
+        39: istore        7
+        41: iload         7
+        43: ireturn
+      LineNumberTable:
+        line 24: 0
+        line 24: 7
+        line 24: 13
+        line 24: 19
+        line 24: 23
+        line 25: 27
+        line 25: 34
+        line 25: 41
+
+  public static int[] update(ImmutableIntArray);
+    descriptor: (LImmutableIntArray;)[I
+    flags: (0x0009) ACC_PUBLIC, ACC_STATIC
+    Code:
+      stack=8, locals=7, args_size=1
+         0: aload         0
+         2: astore        1
+         4: aload         1
+         6: iconst_0
+         7: bipush        99
+         9: invokevirtual #30                 // Method ImmutableIntArray.with:(II)LImmutableIntArray;
+        12: astore        4
+        14: aload         4
+        16: astore        1
+        18: aload         0
+        20: iconst_0
+        21: invokevirtual #19                 // Method ImmutableIntArray.get:(I)I
+        24: istore        5
+        26: iload         5
+        28: istore        3
+        30: aload         1
+        32: iconst_0
+        33: invokevirtual #19                 // Method ImmutableIntArray.get:(I)I
+        36: istore        6
+        38: iload         6
+        40: istore        2
+        42: iconst_2
+        43: newarray       int
+        45: dup
+        46: iconst_0
+        47: iload         3
+        49: iastore
+        50: dup
+        51: iconst_1
+        52: iload         2
+        54: iastore
+        55: areturn
+      LineNumberTable:
+        line 29: 0
+        line 30: 4
+        line 30: 14
+        line 31: 18
+        line 31: 26
+        line 32: 30
+        line 32: 38
+        line 28: 42
+
+  public static int literal();
+    descriptor: ()I
+    flags: (0x0009) ACC_PUBLIC, ACC_STATIC
+    Code:
+      stack=8, locals=3, args_size=0
+         0: iconst_3
+         1: newarray       int
+         3: dup
+         4: iconst_0
+         5: iconst_3
+         6: iastore
+         7: dup
+         8: iconst_1
+         9: iconst_5
+        10: iastore
+        11: dup
+        12: iconst_2
+        13: bipush        7
+        15: iastore
+        16: invokestatic  #36                 // Method ImmutableIntArray.of:([I)LImmutableIntArray;
+        19: astore        1
+        21: aload         1
+        23: astore        0
+        25: aload         0
+        27: invokestatic  #38                 // Method sum:(LImmutableIntArray;)I
+        30: istore        2
+        32: iload         2
+        34: ireturn
+      LineNumberTable:
+        line 36: 0
+        line 36: 21
+        line 37: 25
+        line 37: 32
+
+  public static int divide(int, int);
+    descriptor: (II)I
+    flags: (0x0009) ACC_PUBLIC, ACC_STATIC
+    Code:
+      stack=8, locals=3, args_size=2
+         0: iload         0
+         2: iload         1
+         4: idiv
+         5: istore        2
+         7: iload         2
+         9: ireturn
+      LineNumberTable:
+        line 41: 0
+        line 41: 7
+
+  public static int at(ImmutableIntArray, int);
+    descriptor: (LImmutableIntArray;I)I
+    flags: (0x0009) ACC_PUBLIC, ACC_STATIC
+    Code:
+      stack=8, locals=3, args_size=2
+         0: aload         0
+         2: iload         1
+         4: invokevirtual #19                 // Method ImmutableIntArray.get:(I)I
+         7: istore        2
+         9: iload         2
+        11: ireturn
+      LineNumberTable:
+        line 45: 0
+        line 45: 9
+}
