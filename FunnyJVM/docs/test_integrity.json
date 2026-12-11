@@ -1,0 +1,78 @@
+{
+  "baseline": "local Final snapshot before memo adaptation",
+  "existing_files_unchanged": true,
+  "files": [
+    {
+      "file": "docs/arrays.ast.json",
+      "sha256_before": "1408ffe29d368c4732dcc2a9516a6bafc73615702e19bf7c32932ef9b5e0c507",
+      "sha256_after": "1408ffe29d368c4732dcc2a9516a6bafc73615702e19bf7c32932ef9b5e0c507",
+      "unchanged": true
+    },
+    {
+      "file": "docs/arrays.cfg.txt",
+      "sha256_before": "c609685da9cc52e17fee9cac8e19f6546abdd20203ddcab85a744cf62e415b61",
+      "sha256_after": "c609685da9cc52e17fee9cac8e19f6546abdd20203ddcab85a744cf62e415b61",
+      "unchanged": true
+    },
+    {
+      "file": "docs/arrays.ir-opt.json",
+      "sha256_before": "ba080cfce2cbc74b4cea599c98a14fdcbe469df526b014ce6c511814d223cbcc",
+      "sha256_after": "ba080cfce2cbc74b4cea599c98a14fdcbe469df526b014ce6c511814d223cbcc",
+      "unchanged": true
+    },
+    {
+      "file": "docs/arrays.ir.json",
+      "sha256_before": "ba080cfce2cbc74b4cea599c98a14fdcbe469df526b014ce6c511814d223cbcc",
+      "sha256_after": "ba080cfce2cbc74b4cea599c98a14fdcbe469df526b014ce6c511814d223cbcc",
+      "unchanged": true
+    },
+    {
+      "file": "docs/frontend.ast.json",
+      "sha256_before": "1408ffe29d368c4732dcc2a9516a6bafc73615702e19bf7c32932ef9b5e0c507",
+      "sha256_after": "1408ffe29d368c4732dcc2a9516a6bafc73615702e19bf7c32932ef9b5e0c507",
+      "unchanged": true
+    },
+    {
+      "file": "docs/frontend.tokens.json",
+      "sha256_before": "624b5e5cd344a8aa278d7a0f46d719144d5110f49143b9f76bca80ac86f2c9c7",
+      "sha256_after": "624b5e5cd344a8aa278d7a0f46d719144d5110f49143b9f76bca80ac86f2c9c7",
+      "unchanged": true
+    },
+    {
+      "file": "tests/programs.funny",
+      "sha256_before": "4affa09618e07acbb9969ad25107b0965f25ac06d5fe0ec2691273ec4412b338",
+      "sha256_after": "4affa09618e07acbb9969ad25107b0965f25ac06d5fe0ec2691273ec4412b338",
+      "unchanged": true
+    },
+    {
+      "file": "tests/test_project.py",
+      "sha256_before": "8a571de7291c08da6739d61311cc72907a34ce72e9b2148961ee038962a6d61d",
+      "sha256_after": "8a571de7291c08da6739d61311cc72907a34ce72e9b2148961ee038962a6d61d",
+      "unchanged": true
+    },
+    {
+      "file": "tests/negative/parameter.funny",
+      "sha256_before": "1911e0e32ea59fa75e7ae6010b4418a4af8d0d9146af82c8208fa0b7e98bee9f",
+      "sha256_after": "1911e0e32ea59fa75e7ae6010b4418a4af8d0d9146af82c8208fa0b7e98bee9f",
+      "unchanged": true
+    },
+    {
+      "file": "tests/negative/syntax.funny",
+      "sha256_before": "8d07b1bcedcd16d5a45db4669aa6fb42b626640c283598254622ba963a50dfc9",
+      "sha256_after": "8d07b1bcedcd16d5a45db4669aa6fb42b626640c283598254622ba963a50dfc9",
+      "unchanged": true
+    },
+    {
+      "file": "tests/negative/tuple.funny",
+      "sha256_before": "d05ed2b16a0fc2f075dee59639975a3a773ba01294e59b801378afe6051d95e6",
+      "sha256_after": "d05ed2b16a0fc2f075dee59639975a3a773ba01294e59b801378afe6051d95e6",
+      "unchanged": true
+    },
+    {
+      "file": "tests/negative/type.funny",
+      "sha256_before": "ad36cf30c568dda896d4a5f7bab15289fbecd38bbb28db786084561e44578e70",
+      "sha256_after": "ad36cf30c568dda896d4a5f7bab15289fbecd38bbb28db786084561e44578e70",
+      "unchanged": true
+    }
+  ]
+}

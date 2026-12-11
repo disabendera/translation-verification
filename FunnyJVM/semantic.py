@@ -4,7 +4,7 @@ from dataclasses import dataclass
 from ast_nodes import (
     ArrayIndex, Assert, Assign, Assume, BinaryOp, Block, Bool, Call,
     Ident, If, Int, Return, UnaryOp, VarDecl, While,
-    TupleExpr, TupleAssign, ArrayLiteral, ArrayUpdate,
+    TupleExpr, TupleAssign, ArrayLiteral, ArrayUpdate, LocalDecl, Forall,
 )
 from errors import Position, SemanticError
 from funny_types import ArrayType, BOOL, ERROR, FuncType, INT, Type, TupleType, unify
@@ -50,24 +50,44 @@ class SemanticAnalyzer:
         self.symbols = SymbolTable()
         self.errors: list[SemanticError] = []
         self.next_uid = 0
+        self.in_annotation = False
+        for predicate in program.predicates:
+            signature = FuncType(tuple(p.declared_type for p in predicate.params), BOOL)
+            if predicate.name in {"len", "length", "forall"}:
+                self.error(predicate.position, f"'{predicate.name}' is reserved")
+            self.declare(predicate, signature, "predicate")
         for function in program.functions:
             param_types = tuple(param.declared_type for param in function.params)
             results = tuple(item.declared_type for item in function.returns)
             signature = FuncType(param_types, results[0] if len(results) == 1 else TupleType(results))
-            if function.name == "len":
-                self.error(function.position, "'len' is reserved for array length")
+            if function.name in {"len", "length", "forall"}:
+                self.error(function.position, f"'{function.name}' is reserved")
             if len(results) > 1 and any(t != INT for t in results):
                 self.error(function.position, "multiple results must all be int (JVM int[] ABI)")
             if len(param_types) > 255:
                 self.error(function.position, "JVM supports at most 255 int/reference parameters")
             self.declare(function, signature, "func")
 
+        for predicate in program.predicates:
+            with self.symbols.scope(), self.annotation():
+                for param in predicate.params:
+                    self.declare(param, param.declared_type, "param")
+                self.check_condition(predicate.body, "predicate")
         for function in program.functions:
             self.check_function(function)
         return sorted(self.errors, key=lambda error: error.position)
 
     def error(self, position, message):
         self.errors.append(SemanticError(position, message))
+
+    @contextmanager
+    def annotation(self):
+        before = self.in_annotation
+        self.in_annotation = True
+        try:
+            yield
+        finally:
+            self.in_annotation = before
 
     def declare(self, node, type_, kind):
         self.next_uid += 1
@@ -83,12 +103,14 @@ class SemanticAnalyzer:
             for param in function.params:
                 self.declare(param, param.declared_type, "param")
             if function.requires is not None:
-                self.check_condition(function.requires, "requires")
+                with self.annotation():
+                    self.check_condition(function.requires, "requires")
 
             for result in function.returns:
                 self.declare(result, result.declared_type, "result")
             if function.ensures is not None:
-                self.check_condition(function.ensures, "ensures")
+                with self.annotation():
+                    self.check_condition(function.ensures, "ensures")
 
             for stmt in function.body.stmts:
                 self.check_stmt(stmt)
@@ -124,6 +146,8 @@ class SemanticAnalyzer:
 
     def check_stmt(self, stmt):
         match stmt:
+            case LocalDecl(declared_type=declared_type):
+                self.declare(stmt, declared_type, "var")
             case VarDecl(declared_type=declared_type, value=value):
                 actual = self.infer(value)
                 self.local_type(actual, stmt.position)
@@ -160,12 +184,15 @@ class SemanticAnalyzer:
             case While(cond=cond, body=body, invariant=invariant):
                 self.check_condition(cond, "while")
                 if invariant is not None:
-                    self.check_condition(invariant, "invariant")
+                    with self.annotation():
+                        self.check_condition(invariant, "invariant")
                 self.check_block(body)
             case Assert(expr=expr):
-                self.check_condition(expr, "assert")
+                with self.annotation():
+                    self.check_condition(expr, "assert")
             case Assume(expr=expr):
-                self.check_condition(expr, "assume")
+                with self.annotation():
+                    self.check_condition(expr, "assume")
             case Return(expr=expr):
                 self.check_assignment(self.result_type, self.infer(expr), expr.position)
             case Block():
@@ -179,6 +206,15 @@ class SemanticAnalyzer:
 
     def expression_type(self, expr) -> Type:
         match expr:
+            case Forall(binding=binding, body=body):
+                if not self.in_annotation:
+                    self.error(expr.position, "forall is only allowed in annotations")
+                if binding.declared_type != INT:
+                    self.error(binding.position, "forall variable must be int")
+                with self.symbols.scope():
+                    self.declare(binding, binding.declared_type, "bound")
+                    self.check_condition(body, "forall")
+                return BOOL
             case Int(value=value):
                 if not -(2**31) <= value < 2**31:
                     self.error(expr.position, "integer literal outside signed JVM int range")
@@ -199,7 +235,7 @@ class SemanticAnalyzer:
                 if symbol is None:
                     self.error(expr.position, f"use of undeclared '{name}'")
                     return ERROR
-                if symbol.kind == "func":
+                if symbol.kind in {"func", "predicate"}:
                     self.error(expr.position, f"function '{name}' must be called")
                     return ERROR
                 expr.symbol = symbol
@@ -255,7 +291,7 @@ class SemanticAnalyzer:
 
     def call_type(self, expr) -> Type:
         actual_types = [self.infer(arg) for arg in expr.args]
-        if expr.name == "len":
+        if expr.name in {"len", "length"}:
             if actual_types != [ArrayType(INT)]:
                 self.error(expr.position, "len expects one array<int> argument")
             return INT
@@ -265,6 +301,8 @@ class SemanticAnalyzer:
             return ERROR
         signature = symbol.type
         expr.symbol = symbol
+        if symbol.kind == "predicate" and not self.in_annotation:
+            self.error(expr.position, "predicates are only allowed in annotations")
         if not isinstance(signature, FuncType):
             if signature != ERROR:
                 self.error(expr.position, f"'{expr.name}' is not a function")

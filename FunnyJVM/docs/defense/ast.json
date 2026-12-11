@@ -1,0 +1,1537 @@
+{
+  "kind": "Program",
+  "functions": [
+    {
+      "kind": "Function",
+      "name": "main",
+      "params": [
+        {
+          "kind": "Binding",
+          "name": "n",
+          "declared_type": "int"
+        }
+      ],
+      "returns": [
+        {
+          "kind": "Binding",
+          "name": "x",
+          "declared_type": "int"
+        }
+      ],
+      "requires": {
+        "kind": "BinaryOp",
+        "type": "bool",
+        "op": "and",
+        "left": {
+          "kind": "BinaryOp",
+          "type": "bool",
+          "op": ">=",
+          "left": {
+            "kind": "Ident",
+            "type": "int",
+            "name": "n"
+          },
+          "right": {
+            "kind": "Int",
+            "type": "int",
+            "value": 0
+          }
+        },
+        "right": {
+          "kind": "BinaryOp",
+          "type": "bool",
+          "op": "<=",
+          "left": {
+            "kind": "Ident",
+            "type": "int",
+            "name": "n"
+          },
+          "right": {
+            "kind": "Int",
+            "type": "int",
+            "value": 2147395599
+          }
+        }
+      },
+      "ensures": {
+        "kind": "BinaryOp",
+        "type": "bool",
+        "op": "and",
+        "left": {
+          "kind": "BinaryOp",
+          "type": "bool",
+          "op": "<=",
+          "left": {
+            "kind": "BinaryOp",
+            "type": "int",
+            "op": "*",
+            "left": {
+              "kind": "Ident",
+              "type": "int",
+              "name": "x"
+            },
+            "right": {
+              "kind": "Ident",
+              "type": "int",
+              "name": "x"
+            }
+          },
+          "right": {
+            "kind": "Ident",
+            "type": "int",
+            "name": "n"
+          }
+        },
+        "right": {
+          "kind": "BinaryOp",
+          "type": "bool",
+          "op": ">",
+          "left": {
+            "kind": "BinaryOp",
+            "type": "int",
+            "op": "*",
+            "left": {
+              "kind": "BinaryOp",
+              "type": "int",
+              "op": "+",
+              "left": {
+                "kind": "Ident",
+                "type": "int",
+                "name": "x"
+              },
+              "right": {
+                "kind": "Int",
+                "type": "int",
+                "value": 1
+              }
+            },
+            "right": {
+              "kind": "BinaryOp",
+              "type": "int",
+              "op": "+",
+              "left": {
+                "kind": "Ident",
+                "type": "int",
+                "name": "x"
+              },
+              "right": {
+                "kind": "Int",
+                "type": "int",
+                "value": 1
+              }
+            }
+          },
+          "right": {
+            "kind": "Ident",
+            "type": "int",
+            "name": "n"
+          }
+        }
+      },
+      "body": {
+        "kind": "Block",
+        "stmts": [
+          {
+            "kind": "LocalDecl",
+            "name": "y",
+            "declared_type": "int"
+          },
+          {
+            "kind": "Assign",
+            "target": {
+              "kind": "Ident",
+              "type": "int",
+              "name": "x"
+            },
+            "value": {
+              "kind": "Int",
+              "type": "int",
+              "value": 0
+            }
+          },
+          {
+            "kind": "Assign",
+            "target": {
+              "kind": "Ident",
+              "type": "int",
+              "name": "y"
+            },
+            "value": {
+              "kind": "Int",
+              "type": "int",
+              "value": 0
+            }
+          },
+          {
+            "kind": "While",
+            "cond": {
+              "kind": "BinaryOp",
+              "type": "bool",
+              "op": "<=",
+              "left": {
+                "kind": "Ident",
+                "type": "int",
+                "name": "y"
+              },
+              "right": {
+                "kind": "Ident",
+                "type": "int",
+                "name": "n"
+              }
+            },
+            "body": {
+              "kind": "Block",
+              "stmts": [
+                {
+                  "kind": "Assign",
+                  "target": {
+                    "kind": "Ident",
+                    "type": "int",
+                    "name": "y"
+                  },
+                  "value": {
+                    "kind": "BinaryOp",
+                    "type": "int",
+                    "op": "+",
+                    "left": {
+                      "kind": "BinaryOp",
+                      "type": "int",
+                      "op": "+",
+                      "left": {
+                        "kind": "Ident",
+                        "type": "int",
+                        "name": "y"
+                      },
+                      "right": {
+                        "kind": "BinaryOp",
+                        "type": "int",
+                        "op": "*",
+                        "left": {
+                          "kind": "Int",
+                          "type": "int",
+                          "value": 2
+                        },
+                        "right": {
+                          "kind": "Ident",
+                          "type": "int",
+                          "name": "x"
+                        }
+                      }
+                    },
+                    "right": {
+                      "kind": "Int",
+                      "type": "int",
+                      "value": 1
+                    }
+                  }
+                },
+                {
+                  "kind": "Assign",
+                  "target": {
+                    "kind": "Ident",
+                    "type": "int",
+                    "name": "x"
+                  },
+                  "value": {
+                    "kind": "BinaryOp",
+                    "type": "int",
+                    "op": "+",
+                    "left": {
+                      "kind": "Ident",
+                      "type": "int",
+                      "name": "x"
+                    },
+                    "right": {
+                      "kind": "Int",
+                      "type": "int",
+                      "value": 1
+                    }
+                  }
+                }
+              ]
+            },
+            "invariant": {
+              "kind": "BinaryOp",
+              "type": "bool",
+              "op": "and",
+              "left": {
+                "kind": "BinaryOp",
+                "type": "bool",
+                "op": "==",
+                "left": {
+                  "kind": "Ident",
+                  "type": "int",
+                  "name": "y"
+                },
+                "right": {
+                  "kind": "BinaryOp",
+                  "type": "int",
+                  "op": "*",
+                  "left": {
+                    "kind": "Ident",
+                    "type": "int",
+                    "name": "x"
+                  },
+                  "right": {
+                    "kind": "Ident",
+                    "type": "int",
+                    "name": "x"
+                  }
+                }
+              },
+              "right": {
+                "kind": "Call",
+                "type": "bool",
+                "name": "minus",
+                "args": [
+                  {
+                    "kind": "Ident",
+                    "type": "int",
+                    "name": "x"
+                  },
+                  {
+                    "kind": "Int",
+                    "type": "int",
+                    "value": 1
+                  },
+                  {
+                    "kind": "Ident",
+                    "type": "int",
+                    "name": "n"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "kind": "Assign",
+            "target": {
+              "kind": "Ident",
+              "type": "int",
+              "name": "x"
+            },
+            "value": {
+              "kind": "BinaryOp",
+              "type": "int",
+              "op": "-",
+              "left": {
+                "kind": "Ident",
+                "type": "int",
+                "name": "x"
+              },
+              "right": {
+                "kind": "Int",
+                "type": "int",
+                "value": 1
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "kind": "Function",
+      "name": "reverse",
+      "params": [
+        {
+          "kind": "Binding",
+          "name": "arr",
+          "declared_type": "array<int>"
+        },
+        {
+          "kind": "Binding",
+          "name": "n",
+          "declared_type": "int"
+        }
+      ],
+      "returns": [
+        {
+          "kind": "Binding",
+          "name": "m",
+          "declared_type": "array<int>"
+        }
+      ],
+      "requires": {
+        "kind": "BinaryOp",
+        "type": "bool",
+        "op": "and",
+        "left": {
+          "kind": "BinaryOp",
+          "type": "bool",
+          "op": "==",
+          "left": {
+            "kind": "Ident",
+            "type": "int",
+            "name": "n"
+          },
+          "right": {
+            "kind": "Call",
+            "type": "int",
+            "name": "length",
+            "args": [
+              {
+                "kind": "Ident",
+                "type": "array<int>",
+                "name": "arr"
+              }
+            ]
+          }
+        },
+        "right": {
+          "kind": "BinaryOp",
+          "type": "bool",
+          "op": ">",
+          "left": {
+            "kind": "Call",
+            "type": "int",
+            "name": "length",
+            "args": [
+              {
+                "kind": "Ident",
+                "type": "array<int>",
+                "name": "arr"
+              }
+            ]
+          },
+          "right": {
+            "kind": "Int",
+            "type": "int",
+            "value": 0
+          }
+        }
+      },
+      "ensures": {
+        "kind": "Forall",
+        "type": "bool",
+        "binding": {
+          "kind": "Binding",
+          "name": "j",
+          "declared_type": "int"
+        },
+        "body": {
+          "kind": "BinaryOp",
+          "type": "bool",
+          "op": "or",
+          "left": {
+            "kind": "UnaryOp",
+            "type": "bool",
+            "op": "not",
+            "operand": {
+              "kind": "BinaryOp",
+              "type": "bool",
+              "op": "and",
+              "left": {
+                "kind": "BinaryOp",
+                "type": "bool",
+                "op": "<=",
+                "left": {
+                  "kind": "Int",
+                  "type": "int",
+                  "value": 0
+                },
+                "right": {
+                  "kind": "Ident",
+                  "type": "int",
+                  "name": "j"
+                }
+              },
+              "right": {
+                "kind": "BinaryOp",
+                "type": "bool",
+                "op": "<",
+                "left": {
+                  "kind": "Ident",
+                  "type": "int",
+                  "name": "j"
+                },
+                "right": {
+                  "kind": "Ident",
+                  "type": "int",
+                  "name": "n"
+                }
+              }
+            }
+          },
+          "right": {
+            "kind": "BinaryOp",
+            "type": "bool",
+            "op": "==",
+            "left": {
+              "kind": "ArrayIndex",
+              "type": "int",
+              "base": {
+                "kind": "Ident",
+                "type": "array<int>",
+                "name": "m"
+              },
+              "index": {
+                "kind": "Ident",
+                "type": "int",
+                "name": "j"
+              }
+            },
+            "right": {
+              "kind": "ArrayIndex",
+              "type": "int",
+              "base": {
+                "kind": "Ident",
+                "type": "array<int>",
+                "name": "arr"
+              },
+              "index": {
+                "kind": "BinaryOp",
+                "type": "int",
+                "op": "-",
+                "left": {
+                  "kind": "BinaryOp",
+                  "type": "int",
+                  "op": "-",
+                  "left": {
+                    "kind": "Ident",
+                    "type": "int",
+                    "name": "n"
+                  },
+                  "right": {
+                    "kind": "Int",
+                    "type": "int",
+                    "value": 1
+                  }
+                },
+                "right": {
+                  "kind": "Ident",
+                  "type": "int",
+                  "name": "j"
+                }
+              }
+            }
+          }
+        }
+      },
+      "body": {
+        "kind": "Block",
+        "stmts": [
+          {
+            "kind": "LocalDecl",
+            "name": "i",
+            "declared_type": "int"
+          },
+          {
+            "kind": "LocalDecl",
+            "name": "t",
+            "declared_type": "int"
+          },
+          {
+            "kind": "Assign",
+            "target": {
+              "kind": "Ident",
+              "type": "array<int>",
+              "name": "m"
+            },
+            "value": {
+              "kind": "Ident",
+              "type": "array<int>",
+              "name": "arr"
+            }
+          },
+          {
+            "kind": "Assign",
+            "target": {
+              "kind": "Ident",
+              "type": "int",
+              "name": "i"
+            },
+            "value": {
+              "kind": "Int",
+              "type": "int",
+              "value": 0
+            }
+          },
+          {
+            "kind": "While",
+            "cond": {
+              "kind": "BinaryOp",
+              "type": "bool",
+              "op": "<",
+              "left": {
+                "kind": "Ident",
+                "type": "int",
+                "name": "i"
+              },
+              "right": {
+                "kind": "BinaryOp",
+                "type": "int",
+                "op": "/",
+                "left": {
+                  "kind": "Ident",
+                  "type": "int",
+                  "name": "n"
+                },
+                "right": {
+                  "kind": "Int",
+                  "type": "int",
+                  "value": 2
+                }
+              }
+            },
+            "body": {
+              "kind": "Block",
+              "stmts": [
+                {
+                  "kind": "Assign",
+                  "target": {
+                    "kind": "Ident",
+                    "type": "int",
+                    "name": "t"
+                  },
+                  "value": {
+                    "kind": "ArrayIndex",
+                    "type": "int",
+                    "base": {
+                      "kind": "Ident",
+                      "type": "array<int>",
+                      "name": "m"
+                    },
+                    "index": {
+                      "kind": "Ident",
+                      "type": "int",
+                      "name": "i"
+                    }
+                  }
+                },
+                {
+                  "kind": "Assign",
+                  "target": {
+                    "kind": "Ident",
+                    "type": "array<int>",
+                    "name": "m"
+                  },
+                  "value": {
+                    "kind": "ArrayUpdate",
+                    "type": "array<int>",
+                    "base": {
+                      "kind": "Ident",
+                      "type": "array<int>",
+                      "name": "m"
+                    },
+                    "index": {
+                      "kind": "Ident",
+                      "type": "int",
+                      "name": "i"
+                    },
+                    "value": {
+                      "kind": "ArrayIndex",
+                      "type": "int",
+                      "base": {
+                        "kind": "Ident",
+                        "type": "array<int>",
+                        "name": "m"
+                      },
+                      "index": {
+                        "kind": "BinaryOp",
+                        "type": "int",
+                        "op": "-",
+                        "left": {
+                          "kind": "BinaryOp",
+                          "type": "int",
+                          "op": "-",
+                          "left": {
+                            "kind": "Ident",
+                            "type": "int",
+                            "name": "n"
+                          },
+                          "right": {
+                            "kind": "Int",
+                            "type": "int",
+                            "value": 1
+                          }
+                        },
+                        "right": {
+                          "kind": "Ident",
+                          "type": "int",
+                          "name": "i"
+                        }
+                      }
+                    }
+                  }
+                },
+                {
+                  "kind": "Assign",
+                  "target": {
+                    "kind": "Ident",
+                    "type": "array<int>",
+                    "name": "m"
+                  },
+                  "value": {
+                    "kind": "ArrayUpdate",
+                    "type": "array<int>",
+                    "base": {
+                      "kind": "Ident",
+                      "type": "array<int>",
+                      "name": "m"
+                    },
+                    "index": {
+                      "kind": "BinaryOp",
+                      "type": "int",
+                      "op": "-",
+                      "left": {
+                        "kind": "BinaryOp",
+                        "type": "int",
+                        "op": "-",
+                        "left": {
+                          "kind": "Ident",
+                          "type": "int",
+                          "name": "n"
+                        },
+                        "right": {
+                          "kind": "Int",
+                          "type": "int",
+                          "value": 1
+                        }
+                      },
+                      "right": {
+                        "kind": "Ident",
+                        "type": "int",
+                        "name": "i"
+                      }
+                    },
+                    "value": {
+                      "kind": "Ident",
+                      "type": "int",
+                      "name": "t"
+                    }
+                  }
+                },
+                {
+                  "kind": "Assign",
+                  "target": {
+                    "kind": "Ident",
+                    "type": "int",
+                    "name": "i"
+                  },
+                  "value": {
+                    "kind": "BinaryOp",
+                    "type": "int",
+                    "op": "+",
+                    "left": {
+                      "kind": "Ident",
+                      "type": "int",
+                      "name": "i"
+                    },
+                    "right": {
+                      "kind": "Int",
+                      "type": "int",
+                      "value": 1
+                    }
+                  }
+                }
+              ]
+            },
+            "invariant": {
+              "kind": "BinaryOp",
+              "type": "bool",
+              "op": "and",
+              "left": {
+                "kind": "BinaryOp",
+                "type": "bool",
+                "op": "and",
+                "left": {
+                  "kind": "Forall",
+                  "type": "bool",
+                  "binding": {
+                    "kind": "Binding",
+                    "name": "j",
+                    "declared_type": "int"
+                  },
+                  "body": {
+                    "kind": "BinaryOp",
+                    "type": "bool",
+                    "op": "or",
+                    "left": {
+                      "kind": "UnaryOp",
+                      "type": "bool",
+                      "op": "not",
+                      "operand": {
+                        "kind": "BinaryOp",
+                        "type": "bool",
+                        "op": "and",
+                        "left": {
+                          "kind": "BinaryOp",
+                          "type": "bool",
+                          "op": "<=",
+                          "left": {
+                            "kind": "Int",
+                            "type": "int",
+                            "value": 0
+                          },
+                          "right": {
+                            "kind": "Ident",
+                            "type": "int",
+                            "name": "j"
+                          }
+                        },
+                        "right": {
+                          "kind": "BinaryOp",
+                          "type": "bool",
+                          "op": "<",
+                          "left": {
+                            "kind": "Ident",
+                            "type": "int",
+                            "name": "j"
+                          },
+                          "right": {
+                            "kind": "Ident",
+                            "type": "int",
+                            "name": "i"
+                          }
+                        }
+                      }
+                    },
+                    "right": {
+                      "kind": "BinaryOp",
+                      "type": "bool",
+                      "op": "and",
+                      "left": {
+                        "kind": "BinaryOp",
+                        "type": "bool",
+                        "op": "==",
+                        "left": {
+                          "kind": "ArrayIndex",
+                          "type": "int",
+                          "base": {
+                            "kind": "Ident",
+                            "type": "array<int>",
+                            "name": "m"
+                          },
+                          "index": {
+                            "kind": "Ident",
+                            "type": "int",
+                            "name": "j"
+                          }
+                        },
+                        "right": {
+                          "kind": "ArrayIndex",
+                          "type": "int",
+                          "base": {
+                            "kind": "Ident",
+                            "type": "array<int>",
+                            "name": "arr"
+                          },
+                          "index": {
+                            "kind": "BinaryOp",
+                            "type": "int",
+                            "op": "-",
+                            "left": {
+                              "kind": "BinaryOp",
+                              "type": "int",
+                              "op": "-",
+                              "left": {
+                                "kind": "Ident",
+                                "type": "int",
+                                "name": "n"
+                              },
+                              "right": {
+                                "kind": "Int",
+                                "type": "int",
+                                "value": 1
+                              }
+                            },
+                            "right": {
+                              "kind": "Ident",
+                              "type": "int",
+                              "name": "j"
+                            }
+                          }
+                        }
+                      },
+                      "right": {
+                        "kind": "BinaryOp",
+                        "type": "bool",
+                        "op": "==",
+                        "left": {
+                          "kind": "ArrayIndex",
+                          "type": "int",
+                          "base": {
+                            "kind": "Ident",
+                            "type": "array<int>",
+                            "name": "m"
+                          },
+                          "index": {
+                            "kind": "BinaryOp",
+                            "type": "int",
+                            "op": "-",
+                            "left": {
+                              "kind": "BinaryOp",
+                              "type": "int",
+                              "op": "-",
+                              "left": {
+                                "kind": "Ident",
+                                "type": "int",
+                                "name": "n"
+                              },
+                              "right": {
+                                "kind": "Int",
+                                "type": "int",
+                                "value": 1
+                              }
+                            },
+                            "right": {
+                              "kind": "Ident",
+                              "type": "int",
+                              "name": "j"
+                            }
+                          }
+                        },
+                        "right": {
+                          "kind": "ArrayIndex",
+                          "type": "int",
+                          "base": {
+                            "kind": "Ident",
+                            "type": "array<int>",
+                            "name": "arr"
+                          },
+                          "index": {
+                            "kind": "Ident",
+                            "type": "int",
+                            "name": "j"
+                          }
+                        }
+                      }
+                    }
+                  }
+                },
+                "right": {
+                  "kind": "Forall",
+                  "type": "bool",
+                  "binding": {
+                    "kind": "Binding",
+                    "name": "j",
+                    "declared_type": "int"
+                  },
+                  "body": {
+                    "kind": "BinaryOp",
+                    "type": "bool",
+                    "op": "or",
+                    "left": {
+                      "kind": "UnaryOp",
+                      "type": "bool",
+                      "op": "not",
+                      "operand": {
+                        "kind": "BinaryOp",
+                        "type": "bool",
+                        "op": "and",
+                        "left": {
+                          "kind": "BinaryOp",
+                          "type": "bool",
+                          "op": "<=",
+                          "left": {
+                            "kind": "Ident",
+                            "type": "int",
+                            "name": "i"
+                          },
+                          "right": {
+                            "kind": "Ident",
+                            "type": "int",
+                            "name": "j"
+                          }
+                        },
+                        "right": {
+                          "kind": "BinaryOp",
+                          "type": "bool",
+                          "op": "<=",
+                          "left": {
+                            "kind": "Ident",
+                            "type": "int",
+                            "name": "j"
+                          },
+                          "right": {
+                            "kind": "BinaryOp",
+                            "type": "int",
+                            "op": "-",
+                            "left": {
+                              "kind": "BinaryOp",
+                              "type": "int",
+                              "op": "-",
+                              "left": {
+                                "kind": "Ident",
+                                "type": "int",
+                                "name": "n"
+                              },
+                              "right": {
+                                "kind": "Int",
+                                "type": "int",
+                                "value": 1
+                              }
+                            },
+                            "right": {
+                              "kind": "Ident",
+                              "type": "int",
+                              "name": "i"
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "right": {
+                      "kind": "BinaryOp",
+                      "type": "bool",
+                      "op": "==",
+                      "left": {
+                        "kind": "ArrayIndex",
+                        "type": "int",
+                        "base": {
+                          "kind": "Ident",
+                          "type": "array<int>",
+                          "name": "m"
+                        },
+                        "index": {
+                          "kind": "Ident",
+                          "type": "int",
+                          "name": "j"
+                        }
+                      },
+                      "right": {
+                        "kind": "ArrayIndex",
+                        "type": "int",
+                        "base": {
+                          "kind": "Ident",
+                          "type": "array<int>",
+                          "name": "arr"
+                        },
+                        "index": {
+                          "kind": "Ident",
+                          "type": "int",
+                          "name": "j"
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "right": {
+                "kind": "BinaryOp",
+                "type": "bool",
+                "op": "<=",
+                "left": {
+                  "kind": "Ident",
+                  "type": "int",
+                  "name": "i"
+                },
+                "right": {
+                  "kind": "BinaryOp",
+                  "type": "int",
+                  "op": "/",
+                  "left": {
+                    "kind": "Ident",
+                    "type": "int",
+                    "name": "n"
+                  },
+                  "right": {
+                    "kind": "Int",
+                    "type": "int",
+                    "value": 2
+                  }
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "kind": "Function",
+      "name": "bounds",
+      "params": [
+        {
+          "kind": "Binding",
+          "name": "n",
+          "declared_type": "int"
+        }
+      ],
+      "returns": [
+        {
+          "kind": "Binding",
+          "name": "lo",
+          "declared_type": "int"
+        },
+        {
+          "kind": "Binding",
+          "name": "hi",
+          "declared_type": "int"
+        }
+      ],
+      "requires": null,
+      "ensures": null,
+      "body": {
+        "kind": "Block",
+        "stmts": [
+          {
+            "kind": "Assign",
+            "target": {
+              "kind": "Ident",
+              "type": "int",
+              "name": "lo"
+            },
+            "value": {
+              "kind": "Call",
+              "type": "int",
+              "name": "main",
+              "args": [
+                {
+                  "kind": "Ident",
+                  "type": "int",
+                  "name": "n"
+                }
+              ]
+            }
+          },
+          {
+            "kind": "Assign",
+            "target": {
+              "kind": "Ident",
+              "type": "int",
+              "name": "hi"
+            },
+            "value": {
+              "kind": "BinaryOp",
+              "type": "int",
+              "op": "+",
+              "left": {
+                "kind": "Ident",
+                "type": "int",
+                "name": "lo"
+              },
+              "right": {
+                "kind": "Int",
+                "type": "int",
+                "value": 1
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "kind": "Function",
+      "name": "unpack",
+      "params": [
+        {
+          "kind": "Binding",
+          "name": "n",
+          "declared_type": "int"
+        }
+      ],
+      "returns": [
+        {
+          "kind": "Binding",
+          "name": "result",
+          "declared_type": "int"
+        }
+      ],
+      "requires": null,
+      "ensures": null,
+      "body": {
+        "kind": "Block",
+        "stmts": [
+          {
+            "kind": "TupleAssign",
+            "targets": [
+              {
+                "kind": "Ident",
+                "type": "int",
+                "name": "lo"
+              },
+              {
+                "kind": "Ident",
+                "type": "int",
+                "name": "hi"
+              }
+            ],
+            "value": {
+              "kind": "Call",
+              "type": "tuple<int,int>",
+              "name": "bounds",
+              "args": [
+                {
+                  "kind": "Ident",
+                  "type": "int",
+                  "name": "n"
+                }
+              ]
+            },
+            "declare": false
+          },
+          {
+            "kind": "Assign",
+            "target": {
+              "kind": "Ident",
+              "type": "int",
+              "name": "result"
+            },
+            "value": {
+              "kind": "BinaryOp",
+              "type": "int",
+              "op": "+",
+              "left": {
+                "kind": "BinaryOp",
+                "type": "int",
+                "op": "*",
+                "left": {
+                  "kind": "Ident",
+                  "type": "int",
+                  "name": "lo"
+                },
+                "right": {
+                  "kind": "Int",
+                  "type": "int",
+                  "value": 10
+                }
+              },
+              "right": {
+                "kind": "Ident",
+                "type": "int",
+                "name": "hi"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "kind": "Function",
+      "name": "inspect",
+      "params": [
+        {
+          "kind": "Binding",
+          "name": "arr",
+          "declared_type": "array<int>"
+        },
+        {
+          "kind": "Binding",
+          "name": "n",
+          "declared_type": "int"
+        }
+      ],
+      "returns": [
+        {
+          "kind": "Binding",
+          "name": "old",
+          "declared_type": "int"
+        },
+        {
+          "kind": "Binding",
+          "name": "changed",
+          "declared_type": "int"
+        }
+      ],
+      "requires": null,
+      "ensures": null,
+      "body": {
+        "kind": "Block",
+        "stmts": [
+          {
+            "kind": "Assign",
+            "target": {
+              "kind": "Ident",
+              "type": "array<int>",
+              "name": "copy"
+            },
+            "value": {
+              "kind": "Call",
+              "type": "array<int>",
+              "name": "reverse",
+              "args": [
+                {
+                  "kind": "Ident",
+                  "type": "array<int>",
+                  "name": "arr"
+                },
+                {
+                  "kind": "Ident",
+                  "type": "int",
+                  "name": "n"
+                }
+              ]
+            }
+          },
+          {
+            "kind": "Assign",
+            "target": {
+              "kind": "Ident",
+              "type": "int",
+              "name": "old"
+            },
+            "value": {
+              "kind": "ArrayIndex",
+              "type": "int",
+              "base": {
+                "kind": "Ident",
+                "type": "array<int>",
+                "name": "arr"
+              },
+              "index": {
+                "kind": "Int",
+                "type": "int",
+                "value": 0
+              }
+            }
+          },
+          {
+            "kind": "Assign",
+            "target": {
+              "kind": "Ident",
+              "type": "int",
+              "name": "changed"
+            },
+            "value": {
+              "kind": "ArrayIndex",
+              "type": "int",
+              "base": {
+                "kind": "Ident",
+                "type": "array<int>",
+                "name": "copy"
+              },
+              "index": {
+                "kind": "Int",
+                "type": "int",
+                "value": 0
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "kind": "Function",
+      "name": "divide",
+      "params": [
+        {
+          "kind": "Binding",
+          "name": "a",
+          "declared_type": "int"
+        },
+        {
+          "kind": "Binding",
+          "name": "b",
+          "declared_type": "int"
+        }
+      ],
+      "returns": [
+        {
+          "kind": "Binding",
+          "name": "result",
+          "declared_type": "int"
+        }
+      ],
+      "requires": null,
+      "ensures": null,
+      "body": {
+        "kind": "Block",
+        "stmts": [
+          {
+            "kind": "Return",
+            "expr": {
+              "kind": "BinaryOp",
+              "type": "int",
+              "op": "/",
+              "left": {
+                "kind": "Ident",
+                "type": "int",
+                "name": "a"
+              },
+              "right": {
+                "kind": "Ident",
+                "type": "int",
+                "name": "b"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "kind": "Function",
+      "name": "at",
+      "params": [
+        {
+          "kind": "Binding",
+          "name": "arr",
+          "declared_type": "array<int>"
+        },
+        {
+          "kind": "Binding",
+          "name": "i",
+          "declared_type": "int"
+        }
+      ],
+      "returns": [
+        {
+          "kind": "Binding",
+          "name": "result",
+          "declared_type": "int"
+        }
+      ],
+      "requires": null,
+      "ensures": null,
+      "body": {
+        "kind": "Block",
+        "stmts": [
+          {
+            "kind": "Return",
+            "expr": {
+              "kind": "ArrayIndex",
+              "type": "int",
+              "base": {
+                "kind": "Ident",
+                "type": "array<int>",
+                "name": "arr"
+              },
+              "index": {
+                "kind": "Ident",
+                "type": "int",
+                "name": "i"
+              }
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "predicates": [
+    {
+      "kind": "Predicate",
+      "name": "minus",
+      "params": [
+        {
+          "kind": "Binding",
+          "name": "a",
+          "declared_type": "int"
+        },
+        {
+          "kind": "Binding",
+          "name": "b",
+          "declared_type": "int"
+        },
+        {
+          "kind": "Binding",
+          "name": "c",
+          "declared_type": "int"
+        }
+      ],
+      "body": {
+        "kind": "BinaryOp",
+        "type": "bool",
+        "op": "and",
+        "left": {
+          "kind": "BinaryOp",
+          "type": "bool",
+          "op": "or",
+          "left": {
+            "kind": "UnaryOp",
+            "type": "bool",
+            "op": "not",
+            "operand": {
+              "kind": "BinaryOp",
+              "type": "bool",
+              "op": ">=",
+              "left": {
+                "kind": "Ident",
+                "type": "int",
+                "name": "a"
+              },
+              "right": {
+                "kind": "Ident",
+                "type": "int",
+                "name": "b"
+              }
+            }
+          },
+          "right": {
+            "kind": "BinaryOp",
+            "type": "bool",
+            "op": "<=",
+            "left": {
+              "kind": "BinaryOp",
+              "type": "int",
+              "op": "*",
+              "left": {
+                "kind": "BinaryOp",
+                "type": "int",
+                "op": "-",
+                "left": {
+                  "kind": "Ident",
+                  "type": "int",
+                  "name": "a"
+                },
+                "right": {
+                  "kind": "Ident",
+                  "type": "int",
+                  "name": "b"
+                }
+              },
+              "right": {
+                "kind": "BinaryOp",
+                "type": "int",
+                "op": "-",
+                "left": {
+                  "kind": "Ident",
+                  "type": "int",
+                  "name": "a"
+                },
+                "right": {
+                  "kind": "Ident",
+                  "type": "int",
+                  "name": "b"
+                }
+              }
+            },
+            "right": {
+              "kind": "Ident",
+              "type": "int",
+              "name": "c"
+            }
+          }
+        },
+        "right": {
+          "kind": "BinaryOp",
+          "type": "bool",
+          "op": "or",
+          "left": {
+            "kind": "UnaryOp",
+            "type": "bool",
+            "op": "not",
+            "operand": {
+              "kind": "BinaryOp",
+              "type": "bool",
+              "op": "<",
+              "left": {
+                "kind": "Ident",
+                "type": "int",
+                "name": "a"
+              },
+              "right": {
+                "kind": "Ident",
+                "type": "int",
+                "name": "b"
+              }
+            }
+          },
+          "right": {
+            "kind": "BinaryOp",
+            "type": "bool",
+            "op": "<=",
+            "left": {
+              "kind": "Int",
+              "type": "int",
+              "value": 0
+            },
+            "right": {
+              "kind": "Ident",
+              "type": "int",
+              "name": "c"
+            }
+          }
+        }
+      }
+    }
+  ]
+}

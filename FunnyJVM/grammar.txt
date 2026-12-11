@@ -1,11 +1,13 @@
-program       ::= function+ EOF
-function      ::= "function" IDENT "(" params? ")" "returns" results requires? ensures? block
+program       ::= (function | predicate)+ EOF
+function      ::= "function"? IDENT "(" params? ")" requires? "returns" results requires? ensures? uses? block
+predicate     ::= IDENT "(" params? ")" "=>" expr ";"?
 params        ::= binding ("," binding)*
 binding       ::= IDENT ":" type
-type          ::= "int" | "array" "<" "int" ">"
+type          ::= "int" | "int" "[" "]" | "array" "<" "int" ">"
 results       ::= binding ("," binding)* | "(" binding ("," binding)* ")"
 requires      ::= "requires" expr
 ensures       ::= "ensures" expr
+uses          ::= "uses" binding ("," binding)*
 block         ::= "{" stmt* "}"
 stmt          ::= assignment | declaration | tuple_assign | if_stmt | while_stmt
                 | "return" expr ("," expr)* ";"
@@ -26,6 +28,7 @@ mul_expr      ::= unary (("*"|"/") unary)*
 unary         ::= "-" unary | primary
 primary       ::= INT | "true" | "false" | IDENT ("(" args? ")")? indices
                 | "(" expr ("," expr)* ")" | "[" args? "]"
+                | "forall" "(" binding "|" expr ")"
 indices       ::= ("[" expr "]")*
 args          ::= expr ("," expr)*
 
@@ -40,8 +43,13 @@ Semantic constraints:
 - Logical expressions are conditions/annotations, not bool data bindings.
 - Assignment target must be an identifier or a local array element.
 - Parameters are immutable; b=a; b[i]=v is permitted and functional.
-- len(array<int>) is the built-in array length operation.
+- len(array<int>) and length(array<int>) are the built-in array length operation.
 - All reachable reads must be definitely initialized.
+- At least one executable function is required; requires appears at most once.
+- uses declares typed locals without initialization, not input parameters.
+- Predicates can be called only in annotations; forall binds one int variable.
+- Annotations and their predicates/quantifiers are not executed or proved.
 
-The course materials supplied single-result grammars. This project explicitly
-documents comma/parenthesis syntax for the specification's required multiple results.
+The legacy syntax is preserved. The submission memo syntax (optional function,
+requires before returns, uses, int[], length, predicates and forall) is accepted too.
+Comma/parenthesis syntax documents the specification's required multiple results.

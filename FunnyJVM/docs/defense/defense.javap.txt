@@ -1,0 +1,336 @@
+Classfile /D:/nsu/tv/lab2/FunnyJVM_stages/Final/FunnyJVM/build/defense.class
+  Last modified 11 дек. 2026?г.; size 1165 bytes
+  SHA-256 checksum e0e7af475c13841ad7c12e0869ef7c1378f1cedf11f108891f4e8a4225b1059e
+public final class defense
+  minor version: 0
+  major version: 49
+  flags: (0x0031) ACC_PUBLIC, ACC_FINAL, ACC_SUPER
+  this_class: #2                          // defense
+  super_class: #4                         // java/lang/Object
+  interfaces: 0, fields: 0, methods: 7, attributes: 0
+Constant pool:
+   #1 = Utf8               defense
+   #2 = Class              #1             // defense
+   #3 = Utf8               java/lang/Object
+   #4 = Class              #3             // java/lang/Object
+   #5 = Utf8               Code
+   #6 = Utf8               LineNumberTable
+   #7 = Utf8               main
+   #8 = Utf8               (I)I
+   #9 = Utf8               ImmutableIntArray
+  #10 = Class              #9             // ImmutableIntArray
+  #11 = Utf8               get
+  #12 = NameAndType        #11:#8         // get:(I)I
+  #13 = Methodref          #10.#12        // ImmutableIntArray.get:(I)I
+  #14 = Utf8               with
+  #15 = Utf8               (II)LImmutableIntArray;
+  #16 = NameAndType        #14:#15        // with:(II)LImmutableIntArray;
+  #17 = Methodref          #10.#16        // ImmutableIntArray.with:(II)LImmutableIntArray;
+  #18 = Utf8               reverse
+  #19 = Utf8               (LImmutableIntArray;I)LImmutableIntArray;
+  #20 = NameAndType        #7:#8          // main:(I)I
+  #21 = Methodref          #2.#20         // defense.main:(I)I
+  #22 = Utf8               bounds
+  #23 = Utf8               (I)[I
+  #24 = NameAndType        #22:#23        // bounds:(I)[I
+  #25 = Methodref          #2.#24         // defense.bounds:(I)[I
+  #26 = Utf8               unpack
+  #27 = NameAndType        #18:#19        // reverse:(LImmutableIntArray;I)LImmutableIntArray;
+  #28 = Methodref          #2.#27         // defense.reverse:(LImmutableIntArray;I)LImmutableIntArray;
+  #29 = Utf8               inspect
+  #30 = Utf8               (LImmutableIntArray;I)[I
+  #31 = Utf8               divide
+  #32 = Utf8               (II)I
+  #33 = Utf8               at
+  #34 = Utf8               (LImmutableIntArray;I)I
+{
+  public static int main(int);
+    descriptor: (I)I
+    flags: (0x0009) ACC_PUBLIC, ACC_STATIC
+    Code:
+      stack=8, locals=8, args_size=1
+         0: iconst_0
+         1: istore        6
+         3: iconst_0
+         4: istore        7
+         6: iload         7
+         8: iload         0
+        10: if_icmpgt     49
+        13: iconst_2
+        14: iload         6
+        16: imul
+        17: istore        1
+        19: iload         7
+        21: iload         1
+        23: iadd
+        24: istore        2
+        26: iload         2
+        28: iconst_1
+        29: iadd
+        30: istore        3
+        32: iload         3
+        34: istore        7
+        36: iload         6
+        38: iconst_1
+        39: iadd
+        40: istore        4
+        42: iload         4
+        44: istore        6
+        46: goto          6
+        49: iload         6
+        51: iconst_1
+        52: isub
+        53: istore        5
+        55: iload         5
+        57: istore        6
+        59: iload         6
+        61: ireturn
+      LineNumberTable:
+        line 8: 0
+        line 9: 3
+        line 10: 6
+        line 12: 13
+        line 12: 19
+        line 12: 26
+        line 12: 32
+        line 13: 36
+        line 13: 42
+        line 15: 49
+        line 15: 55
+        line 4: 59
+
+  public static ImmutableIntArray reverse(ImmutableIntArray, int);
+    descriptor: (LImmutableIntArray;I)LImmutableIntArray;
+    flags: (0x0009) ACC_PUBLIC, ACC_STATIC
+    Code:
+      stack=8, locals=15, args_size=2
+         0: aload         0
+         2: astore        3
+         4: iconst_0
+         5: istore        2
+         7: iload         1
+         9: iconst_2
+        10: idiv
+        11: istore        5
+        13: iload         2
+        15: iload         5
+        17: if_icmpge     111
+        20: aload         3
+        22: iload         2
+        24: invokevirtual #13                 // Method ImmutableIntArray.get:(I)I
+        27: istore        7
+        29: iload         7
+        31: istore        4
+        33: iload         1
+        35: iconst_1
+        36: isub
+        37: istore        8
+        39: iload         8
+        41: iload         2
+        43: isub
+        44: istore        9
+        46: aload         3
+        48: iload         9
+        50: invokevirtual #13                 // Method ImmutableIntArray.get:(I)I
+        53: istore        10
+        55: aload         3
+        57: iload         2
+        59: iload         10
+        61: invokevirtual #17                 // Method ImmutableIntArray.with:(II)LImmutableIntArray;
+        64: astore        11
+        66: aload         11
+        68: astore        3
+        70: iload         1
+        72: iconst_1
+        73: isub
+        74: istore        12
+        76: iload         12
+        78: iload         2
+        80: isub
+        81: istore        13
+        83: aload         3
+        85: iload         13
+        87: iload         4
+        89: invokevirtual #17                 // Method ImmutableIntArray.with:(II)LImmutableIntArray;
+        92: astore        14
+        94: aload         14
+        96: astore        3
+        98: iload         2
+       100: iconst_1
+       101: iadd
+       102: istore        6
+       104: iload         6
+       106: istore        2
+       108: goto          7
+       111: aload         3
+       113: areturn
+      LineNumberTable:
+        line 23: 0
+        line 24: 4
+        line 25: 7
+        line 25: 13
+        line 30: 20
+        line 30: 29
+        line 31: 33
+        line 31: 39
+        line 31: 46
+        line 31: 55
+        line 31: 66
+        line 32: 70
+        line 32: 76
+        line 32: 83
+        line 32: 94
+        line 33: 98
+        line 33: 104
+        line 18: 111
+
+  public static int[] bounds(int);
+    descriptor: (I)[I
+    flags: (0x0009) ACC_PUBLIC, ACC_STATIC
+    Code:
+      stack=8, locals=5, args_size=1
+         0: iload         0
+         2: invokestatic  #21                 // Method main:(I)I
+         5: istore        3
+         7: iload         3
+         9: istore        2
+        11: iload         2
+        13: iconst_1
+        14: iadd
+        15: istore        4
+        17: iload         4
+        19: istore        1
+        21: iconst_2
+        22: newarray       int
+        24: dup
+        25: iconst_0
+        26: iload         2
+        28: iastore
+        29: dup
+        30: iconst_1
+        31: iload         1
+        33: iastore
+        34: areturn
+      LineNumberTable:
+        line 38: 0
+        line 38: 7
+        line 39: 11
+        line 39: 17
+        line 37: 21
+
+  public static int unpack(int);
+    descriptor: (I)I
+    flags: (0x0009) ACC_PUBLIC, ACC_STATIC
+    Code:
+      stack=8, locals=9, args_size=1
+         0: iload         0
+         2: invokestatic  #25                 // Method bounds:(I)[I
+         5: astore        4
+         7: aload         4
+         9: iconst_0
+        10: iaload
+        11: istore        5
+        13: aload         4
+        15: iconst_1
+        16: iaload
+        17: istore        6
+        19: iload         5
+        21: istore        2
+        23: iload         6
+        25: istore        1
+        27: iload         2
+        29: bipush        10
+        31: imul
+        32: istore        7
+        34: iload         7
+        36: iload         1
+        38: iadd
+        39: istore        8
+        41: iload         8
+        43: istore        3
+        45: iload         3
+        47: ireturn
+      LineNumberTable:
+        line 43: 0
+        line 43: 7
+        line 43: 13
+        line 43: 19
+        line 43: 23
+        line 44: 27
+        line 44: 34
+        line 44: 41
+        line 42: 45
+
+  public static int[] inspect(ImmutableIntArray, int);
+    descriptor: (LImmutableIntArray;I)[I
+    flags: (0x0009) ACC_PUBLIC, ACC_STATIC
+    Code:
+      stack=8, locals=8, args_size=2
+         0: aload         0
+         2: iload         1
+         4: invokestatic  #28                 // Method reverse:(LImmutableIntArray;I)LImmutableIntArray;
+         7: astore        5
+         9: aload         5
+        11: astore        3
+        13: aload         0
+        15: iconst_0
+        16: invokevirtual #13                 // Method ImmutableIntArray.get:(I)I
+        19: istore        6
+        21: iload         6
+        23: istore        4
+        25: aload         3
+        27: iconst_0
+        28: invokevirtual #13                 // Method ImmutableIntArray.get:(I)I
+        31: istore        7
+        33: iload         7
+        35: istore        2
+        37: iconst_2
+        38: newarray       int
+        40: dup
+        41: iconst_0
+        42: iload         4
+        44: iastore
+        45: dup
+        46: iconst_1
+        47: iload         2
+        49: iastore
+        50: areturn
+      LineNumberTable:
+        line 48: 0
+        line 48: 9
+        line 49: 13
+        line 49: 21
+        line 50: 25
+        line 50: 33
+        line 47: 37
+
+  public static int divide(int, int);
+    descriptor: (II)I
+    flags: (0x0009) ACC_PUBLIC, ACC_STATIC
+    Code:
+      stack=8, locals=3, args_size=2
+         0: iload         0
+         2: iload         1
+         4: idiv
+         5: istore        2
+         7: iload         2
+         9: ireturn
+      LineNumberTable:
+        line 54: 0
+        line 54: 7
+
+  public static int at(ImmutableIntArray, int);
+    descriptor: (LImmutableIntArray;I)I
+    flags: (0x0009) ACC_PUBLIC, ACC_STATIC
+    Code:
+      stack=8, locals=3, args_size=2
+         0: aload         0
+         2: iload         1
+         4: invokevirtual #13                 // Method ImmutableIntArray.get:(I)I
+         7: istore        2
+         9: iload         2
+        11: ireturn
+      LineNumberTable:
+        line 58: 0
+        line 58: 9
+}

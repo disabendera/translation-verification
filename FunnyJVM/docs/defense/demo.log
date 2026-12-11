@@ -1,0 +1,16 @@
+tokens: build\defense-demo\tokens.json
+ast: build\defense-demo\ast.json
+tac: build\defense-demo\tac.json
+cfg: build\defense-demo\cfg.txt
+opt: build\defense-demo\opt.json
+compile: D:\nsu\tv\lab2\FunnyJVM_stages\Final\FunnyJVM\build\defense-demo\defense.class
+run main(16): 4
+run main(0): 0
+run bounds(16): [4, 5]
+run unpack(16): 45
+run reverse([1,2,3,4], 4): [4, 3, 2, 1]
+run inspect([1,2,3,4], 4): [1, 4]
+run divide: expected ArithmeticException (exit 2)
+run at: expected ArrayIndexOutOfBoundsException (exit 2)
+semantic error: error: cannot assign array<int> to int at 3:5
+OK

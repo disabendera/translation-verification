@@ -1,0 +1,1644 @@
+{
+  "version": 1,
+  "functions": [
+    {
+      "name": "main",
+      "params": [
+        {
+          "kind": "var",
+          "type": "int",
+          "name": "n$12"
+        }
+      ],
+      "results": [
+        {
+          "kind": "var",
+          "type": "int",
+          "name": "x$13"
+        }
+      ],
+      "contracts": {
+        "requires": {
+          "kind": "BinaryOp",
+          "type": "bool",
+          "op": "and",
+          "left": {
+            "kind": "BinaryOp",
+            "type": "bool",
+            "op": ">=",
+            "left": {
+              "kind": "Ident",
+              "type": "int",
+              "name": "n"
+            },
+            "right": {
+              "kind": "Int",
+              "type": "int",
+              "value": 0
+            }
+          },
+          "right": {
+            "kind": "BinaryOp",
+            "type": "bool",
+            "op": "<=",
+            "left": {
+              "kind": "Ident",
+              "type": "int",
+              "name": "n"
+            },
+            "right": {
+              "kind": "Int",
+              "type": "int",
+              "value": 2147395599
+            }
+          }
+        },
+        "ensures": {
+          "kind": "BinaryOp",
+          "type": "bool",
+          "op": "and",
+          "left": {
+            "kind": "BinaryOp",
+            "type": "bool",
+            "op": "<=",
+            "left": {
+              "kind": "BinaryOp",
+              "type": "int",
+              "op": "*",
+              "left": {
+                "kind": "Ident",
+                "type": "int",
+                "name": "x"
+              },
+              "right": {
+                "kind": "Ident",
+                "type": "int",
+                "name": "x"
+              }
+            },
+            "right": {
+              "kind": "Ident",
+              "type": "int",
+              "name": "n"
+            }
+          },
+          "right": {
+            "kind": "BinaryOp",
+            "type": "bool",
+            "op": ">",
+            "left": {
+              "kind": "BinaryOp",
+              "type": "int",
+              "op": "*",
+              "left": {
+                "kind": "BinaryOp",
+                "type": "int",
+                "op": "+",
+                "left": {
+                  "kind": "Ident",
+                  "type": "int",
+                  "name": "x"
+                },
+                "right": {
+                  "kind": "Int",
+                  "type": "int",
+                  "value": 1
+                }
+              },
+              "right": {
+                "kind": "BinaryOp",
+                "type": "int",
+                "op": "+",
+                "left": {
+                  "kind": "Ident",
+                  "type": "int",
+                  "name": "x"
+                },
+                "right": {
+                  "kind": "Int",
+                  "type": "int",
+                  "value": 1
+                }
+              }
+            },
+            "right": {
+              "kind": "Ident",
+              "type": "int",
+              "name": "n"
+            }
+          }
+        }
+      },
+      "instructions": [
+        {
+          "op": "copy",
+          "dst": {
+            "kind": "var",
+            "type": "int",
+            "name": "x$13"
+          },
+          "args": [
+            {
+              "kind": "const",
+              "type": "int",
+              "value": 0
+            }
+          ],
+          "position": {
+            "line": 8,
+            "col": 5
+          }
+        },
+        {
+          "op": "copy",
+          "dst": {
+            "kind": "var",
+            "type": "int",
+            "name": "y$14"
+          },
+          "args": [
+            {
+              "kind": "const",
+              "type": "int",
+              "value": 0
+            }
+          ],
+          "position": {
+            "line": 9,
+            "col": 5
+          }
+        },
+        {
+          "op": "label",
+          "target": "main.L1"
+        },
+        {
+          "op": "cond",
+          "args": [
+            {
+              "kind": "var",
+              "type": "int",
+              "name": "y$14"
+            },
+            {
+              "kind": "var",
+              "type": "int",
+              "name": "n$12"
+            }
+          ],
+          "operator": ">",
+          "target": "main.L2",
+          "position": {
+            "line": 10,
+            "col": 14
+          }
+        },
+        {
+          "op": "binop",
+          "dst": {
+            "kind": "temp",
+            "type": "int",
+            "name": "t1"
+          },
+          "args": [
+            {
+              "kind": "const",
+              "type": "int",
+              "value": 2
+            },
+            {
+              "kind": "var",
+              "type": "int",
+              "name": "x$13"
+            }
+          ],
+          "operator": "*",
+          "position": {
+            "line": 12,
+            "col": 19
+          }
+        },
+        {
+          "op": "binop",
+          "dst": {
+            "kind": "temp",
+            "type": "int",
+            "name": "t2"
+          },
+          "args": [
+            {
+              "kind": "var",
+              "type": "int",
+              "name": "y$14"
+            },
+            {
+              "kind": "temp",
+              "type": "int",
+              "name": "t1"
+            }
+          ],
+          "operator": "+",
+          "position": {
+            "line": 12,
+            "col": 15
+          }
+        },
+        {
+          "op": "binop",
+          "dst": {
+            "kind": "temp",
+            "type": "int",
+            "name": "t3"
+          },
+          "args": [
+            {
+              "kind": "temp",
+              "type": "int",
+              "name": "t2"
+            },
+            {
+              "kind": "const",
+              "type": "int",
+              "value": 1
+            }
+          ],
+          "operator": "+",
+          "position": {
+            "line": 12,
+            "col": 23
+          }
+        },
+        {
+          "op": "copy",
+          "dst": {
+            "kind": "var",
+            "type": "int",
+            "name": "y$14"
+          },
+          "args": [
+            {
+              "kind": "temp",
+              "type": "int",
+              "name": "t3"
+            }
+          ],
+          "position": {
+            "line": 12,
+            "col": 9
+          }
+        },
+        {
+          "op": "binop",
+          "dst": {
+            "kind": "temp",
+            "type": "int",
+            "name": "t4"
+          },
+          "args": [
+            {
+              "kind": "var",
+              "type": "int",
+              "name": "x$13"
+            },
+            {
+              "kind": "const",
+              "type": "int",
+              "value": 1
+            }
+          ],
+          "operator": "+",
+          "position": {
+            "line": 13,
+            "col": 15
+          }
+        },
+        {
+          "op": "copy",
+          "dst": {
+            "kind": "var",
+            "type": "int",
+            "name": "x$13"
+          },
+          "args": [
+            {
+              "kind": "temp",
+              "type": "int",
+              "name": "t4"
+            }
+          ],
+          "position": {
+            "line": 13,
+            "col": 9
+          }
+        },
+        {
+          "op": "goto",
+          "target": "main.L1"
+        },
+        {
+          "op": "label",
+          "target": "main.L2"
+        },
+        {
+          "op": "binop",
+          "dst": {
+            "kind": "temp",
+            "type": "int",
+            "name": "t5"
+          },
+          "args": [
+            {
+              "kind": "var",
+              "type": "int",
+              "name": "x$13"
+            },
+            {
+              "kind": "const",
+              "type": "int",
+              "value": 1
+            }
+          ],
+          "operator": "-",
+          "position": {
+            "line": 15,
+            "col": 11
+          }
+        },
+        {
+          "op": "copy",
+          "dst": {
+            "kind": "var",
+            "type": "int",
+            "name": "x$13"
+          },
+          "args": [
+            {
+              "kind": "temp",
+              "type": "int",
+              "name": "t5"
+            }
+          ],
+          "position": {
+            "line": 15,
+            "col": 5
+          }
+        },
+        {
+          "op": "return",
+          "args": [
+            {
+              "kind": "var",
+              "type": "int",
+              "name": "x$13"
+            }
+          ],
+          "position": {
+            "line": 4,
+            "col": 1
+          }
+        }
+      ]
+    },
+    {
+      "name": "reverse",
+      "params": [
+        {
+          "kind": "var",
+          "type": "array<int>",
+          "name": "arr$15"
+        },
+        {
+          "kind": "var",
+          "type": "int",
+          "name": "n$16"
+        }
+      ],
+      "results": [
+        {
+          "kind": "var",
+          "type": "array<int>",
+          "name": "m$17"
+        }
+      ],
+      "contracts": {
+        "requires": {
+          "kind": "BinaryOp",
+          "type": "bool",
+          "op": "and",
+          "left": {
+            "kind": "BinaryOp",
+            "type": "bool",
+            "op": "==",
+            "left": {
+              "kind": "Ident",
+              "type": "int",
+              "name": "n"
+            },
+            "right": {
+              "kind": "Call",
+              "type": "int",
+              "name": "length",
+              "args": [
+                {
+                  "kind": "Ident",
+                  "type": "array<int>",
+                  "name": "arr"
+                }
+              ]
+            }
+          },
+          "right": {
+            "kind": "BinaryOp",
+            "type": "bool",
+            "op": ">",
+            "left": {
+              "kind": "Call",
+              "type": "int",
+              "name": "length",
+              "args": [
+                {
+                  "kind": "Ident",
+                  "type": "array<int>",
+                  "name": "arr"
+                }
+              ]
+            },
+            "right": {
+              "kind": "Int",
+              "type": "int",
+              "value": 0
+            }
+          }
+        },
+        "ensures": {
+          "kind": "Forall",
+          "type": "bool",
+          "binding": {
+            "kind": "Binding",
+            "name": "j",
+            "declared_type": "int"
+          },
+          "body": {
+            "kind": "BinaryOp",
+            "type": "bool",
+            "op": "or",
+            "left": {
+              "kind": "UnaryOp",
+              "type": "bool",
+              "op": "not",
+              "operand": {
+                "kind": "BinaryOp",
+                "type": "bool",
+                "op": "and",
+                "left": {
+                  "kind": "BinaryOp",
+                  "type": "bool",
+                  "op": "<=",
+                  "left": {
+                    "kind": "Int",
+                    "type": "int",
+                    "value": 0
+                  },
+                  "right": {
+                    "kind": "Ident",
+                    "type": "int",
+                    "name": "j"
+                  }
+                },
+                "right": {
+                  "kind": "BinaryOp",
+                  "type": "bool",
+                  "op": "<",
+                  "left": {
+                    "kind": "Ident",
+                    "type": "int",
+                    "name": "j"
+                  },
+                  "right": {
+                    "kind": "Ident",
+                    "type": "int",
+                    "name": "n"
+                  }
+                }
+              }
+            },
+            "right": {
+              "kind": "BinaryOp",
+              "type": "bool",
+              "op": "==",
+              "left": {
+                "kind": "ArrayIndex",
+                "type": "int",
+                "base": {
+                  "kind": "Ident",
+                  "type": "array<int>",
+                  "name": "m"
+                },
+                "index": {
+                  "kind": "Ident",
+                  "type": "int",
+                  "name": "j"
+                }
+              },
+              "right": {
+                "kind": "ArrayIndex",
+                "type": "int",
+                "base": {
+                  "kind": "Ident",
+                  "type": "array<int>",
+                  "name": "arr"
+                },
+                "index": {
+                  "kind": "BinaryOp",
+                  "type": "int",
+                  "op": "-",
+                  "left": {
+                    "kind": "BinaryOp",
+                    "type": "int",
+                    "op": "-",
+                    "left": {
+                      "kind": "Ident",
+                      "type": "int",
+                      "name": "n"
+                    },
+                    "right": {
+                      "kind": "Int",
+                      "type": "int",
+                      "value": 1
+                    }
+                  },
+                  "right": {
+                    "kind": "Ident",
+                    "type": "int",
+                    "name": "j"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "instructions": [
+        {
+          "op": "copy",
+          "dst": {
+            "kind": "var",
+            "type": "array<int>",
+            "name": "m$17"
+          },
+          "args": [
+            {
+              "kind": "var",
+              "type": "array<int>",
+              "name": "arr$15"
+            }
+          ],
+          "position": {
+            "line": 23,
+            "col": 5
+          }
+        },
+        {
+          "op": "copy",
+          "dst": {
+            "kind": "var",
+            "type": "int",
+            "name": "i$19"
+          },
+          "args": [
+            {
+              "kind": "const",
+              "type": "int",
+              "value": 0
+            }
+          ],
+          "position": {
+            "line": 24,
+            "col": 5
+          }
+        },
+        {
+          "op": "label",
+          "target": "reverse.L1"
+        },
+        {
+          "op": "binop",
+          "dst": {
+            "kind": "temp",
+            "type": "int",
+            "name": "t1"
+          },
+          "args": [
+            {
+              "kind": "var",
+              "type": "int",
+              "name": "n$16"
+            },
+            {
+              "kind": "const",
+              "type": "int",
+              "value": 2
+            }
+          ],
+          "operator": "/",
+          "position": {
+            "line": 25,
+            "col": 18
+          }
+        },
+        {
+          "op": "cond",
+          "args": [
+            {
+              "kind": "var",
+              "type": "int",
+              "name": "i$19"
+            },
+            {
+              "kind": "temp",
+              "type": "int",
+              "name": "t1"
+            }
+          ],
+          "operator": ">=",
+          "target": "reverse.L2",
+          "position": {
+            "line": 25,
+            "col": 14
+          }
+        },
+        {
+          "op": "load_index",
+          "dst": {
+            "kind": "temp",
+            "type": "int",
+            "name": "t2"
+          },
+          "args": [
+            {
+              "kind": "var",
+              "type": "array<int>",
+              "name": "m$17"
+            },
+            {
+              "kind": "var",
+              "type": "int",
+              "name": "i$19"
+            }
+          ],
+          "position": {
+            "line": 30,
+            "col": 14
+          }
+        },
+        {
+          "op": "copy",
+          "dst": {
+            "kind": "var",
+            "type": "int",
+            "name": "t$20"
+          },
+          "args": [
+            {
+              "kind": "temp",
+              "type": "int",
+              "name": "t2"
+            }
+          ],
+          "position": {
+            "line": 30,
+            "col": 9
+          }
+        },
+        {
+          "op": "binop",
+          "dst": {
+            "kind": "temp",
+            "type": "int",
+            "name": "t3"
+          },
+          "args": [
+            {
+              "kind": "var",
+              "type": "int",
+              "name": "n$16"
+            },
+            {
+              "kind": "const",
+              "type": "int",
+              "value": 1
+            }
+          ],
+          "operator": "-",
+          "position": {
+            "line": 31,
+            "col": 20
+          }
+        },
+        {
+          "op": "binop",
+          "dst": {
+            "kind": "temp",
+            "type": "int",
+            "name": "t4"
+          },
+          "args": [
+            {
+              "kind": "temp",
+              "type": "int",
+              "name": "t3"
+            },
+            {
+              "kind": "var",
+              "type": "int",
+              "name": "i$19"
+            }
+          ],
+          "operator": "-",
+          "position": {
+            "line": 31,
+            "col": 24
+          }
+        },
+        {
+          "op": "load_index",
+          "dst": {
+            "kind": "temp",
+            "type": "int",
+            "name": "t5"
+          },
+          "args": [
+            {
+              "kind": "var",
+              "type": "array<int>",
+              "name": "m$17"
+            },
+            {
+              "kind": "temp",
+              "type": "int",
+              "name": "t4"
+            }
+          ],
+          "position": {
+            "line": 31,
+            "col": 17
+          }
+        },
+        {
+          "op": "array_with",
+          "dst": {
+            "kind": "temp",
+            "type": "array<int>",
+            "name": "t6"
+          },
+          "args": [
+            {
+              "kind": "var",
+              "type": "array<int>",
+              "name": "m$17"
+            },
+            {
+              "kind": "var",
+              "type": "int",
+              "name": "i$19"
+            },
+            {
+              "kind": "temp",
+              "type": "int",
+              "name": "t5"
+            }
+          ],
+          "position": {
+            "line": 31,
+            "col": 10
+          }
+        },
+        {
+          "op": "copy",
+          "dst": {
+            "kind": "var",
+            "type": "array<int>",
+            "name": "m$17"
+          },
+          "args": [
+            {
+              "kind": "temp",
+              "type": "array<int>",
+              "name": "t6"
+            }
+          ],
+          "position": {
+            "line": 31,
+            "col": 9
+          }
+        },
+        {
+          "op": "binop",
+          "dst": {
+            "kind": "temp",
+            "type": "int",
+            "name": "t7"
+          },
+          "args": [
+            {
+              "kind": "var",
+              "type": "int",
+              "name": "n$16"
+            },
+            {
+              "kind": "const",
+              "type": "int",
+              "value": 1
+            }
+          ],
+          "operator": "-",
+          "position": {
+            "line": 32,
+            "col": 13
+          }
+        },
+        {
+          "op": "binop",
+          "dst": {
+            "kind": "temp",
+            "type": "int",
+            "name": "t8"
+          },
+          "args": [
+            {
+              "kind": "temp",
+              "type": "int",
+              "name": "t7"
+            },
+            {
+              "kind": "var",
+              "type": "int",
+              "name": "i$19"
+            }
+          ],
+          "operator": "-",
+          "position": {
+            "line": 32,
+            "col": 17
+          }
+        },
+        {
+          "op": "array_with",
+          "dst": {
+            "kind": "temp",
+            "type": "array<int>",
+            "name": "t9"
+          },
+          "args": [
+            {
+              "kind": "var",
+              "type": "array<int>",
+              "name": "m$17"
+            },
+            {
+              "kind": "temp",
+              "type": "int",
+              "name": "t8"
+            },
+            {
+              "kind": "var",
+              "type": "int",
+              "name": "t$20"
+            }
+          ],
+          "position": {
+            "line": 32,
+            "col": 10
+          }
+        },
+        {
+          "op": "copy",
+          "dst": {
+            "kind": "var",
+            "type": "array<int>",
+            "name": "m$17"
+          },
+          "args": [
+            {
+              "kind": "temp",
+              "type": "array<int>",
+              "name": "t9"
+            }
+          ],
+          "position": {
+            "line": 32,
+            "col": 9
+          }
+        },
+        {
+          "op": "binop",
+          "dst": {
+            "kind": "temp",
+            "type": "int",
+            "name": "t10"
+          },
+          "args": [
+            {
+              "kind": "var",
+              "type": "int",
+              "name": "i$19"
+            },
+            {
+              "kind": "const",
+              "type": "int",
+              "value": 1
+            }
+          ],
+          "operator": "+",
+          "position": {
+            "line": 33,
+            "col": 15
+          }
+        },
+        {
+          "op": "copy",
+          "dst": {
+            "kind": "var",
+            "type": "int",
+            "name": "i$19"
+          },
+          "args": [
+            {
+              "kind": "temp",
+              "type": "int",
+              "name": "t10"
+            }
+          ],
+          "position": {
+            "line": 33,
+            "col": 9
+          }
+        },
+        {
+          "op": "goto",
+          "target": "reverse.L1"
+        },
+        {
+          "op": "label",
+          "target": "reverse.L2"
+        },
+        {
+          "op": "return",
+          "args": [
+            {
+              "kind": "var",
+              "type": "array<int>",
+              "name": "m$17"
+            }
+          ],
+          "position": {
+            "line": 18,
+            "col": 1
+          }
+        }
+      ]
+    },
+    {
+      "name": "bounds",
+      "params": [
+        {
+          "kind": "var",
+          "type": "int",
+          "name": "n$23"
+        }
+      ],
+      "results": [
+        {
+          "kind": "var",
+          "type": "int",
+          "name": "lo$24"
+        },
+        {
+          "kind": "var",
+          "type": "int",
+          "name": "hi$25"
+        }
+      ],
+      "contracts": {},
+      "instructions": [
+        {
+          "op": "call",
+          "dst": {
+            "kind": "temp",
+            "type": "int",
+            "name": "t1"
+          },
+          "args": [
+            {
+              "kind": "var",
+              "type": "int",
+              "name": "n$23"
+            }
+          ],
+          "callee": "main",
+          "position": {
+            "line": 38,
+            "col": 10
+          }
+        },
+        {
+          "op": "copy",
+          "dst": {
+            "kind": "var",
+            "type": "int",
+            "name": "lo$24"
+          },
+          "args": [
+            {
+              "kind": "temp",
+              "type": "int",
+              "name": "t1"
+            }
+          ],
+          "position": {
+            "line": 38,
+            "col": 5
+          }
+        },
+        {
+          "op": "binop",
+          "dst": {
+            "kind": "temp",
+            "type": "int",
+            "name": "t2"
+          },
+          "args": [
+            {
+              "kind": "var",
+              "type": "int",
+              "name": "lo$24"
+            },
+            {
+              "kind": "const",
+              "type": "int",
+              "value": 1
+            }
+          ],
+          "operator": "+",
+          "position": {
+            "line": 39,
+            "col": 13
+          }
+        },
+        {
+          "op": "copy",
+          "dst": {
+            "kind": "var",
+            "type": "int",
+            "name": "hi$25"
+          },
+          "args": [
+            {
+              "kind": "temp",
+              "type": "int",
+              "name": "t2"
+            }
+          ],
+          "position": {
+            "line": 39,
+            "col": 5
+          }
+        },
+        {
+          "op": "return",
+          "args": [
+            {
+              "kind": "var",
+              "type": "int",
+              "name": "lo$24"
+            },
+            {
+              "kind": "var",
+              "type": "int",
+              "name": "hi$25"
+            }
+          ],
+          "position": {
+            "line": 37,
+            "col": 1
+          }
+        }
+      ]
+    },
+    {
+      "name": "unpack",
+      "params": [
+        {
+          "kind": "var",
+          "type": "int",
+          "name": "n$26"
+        }
+      ],
+      "results": [
+        {
+          "kind": "var",
+          "type": "int",
+          "name": "result$27"
+        }
+      ],
+      "contracts": {},
+      "instructions": [
+        {
+          "op": "call",
+          "dst": {
+            "kind": "temp",
+            "type": "tuple<int,int>",
+            "name": "t1"
+          },
+          "args": [
+            {
+              "kind": "var",
+              "type": "int",
+              "name": "n$26"
+            }
+          ],
+          "callee": "bounds",
+          "position": {
+            "line": 43,
+            "col": 14
+          }
+        },
+        {
+          "op": "tuple_get",
+          "dst": {
+            "kind": "temp",
+            "type": "int",
+            "name": "t2"
+          },
+          "args": [
+            {
+              "kind": "temp",
+              "type": "tuple<int,int>",
+              "name": "t1"
+            },
+            {
+              "kind": "const",
+              "type": "int",
+              "value": 0
+            }
+          ],
+          "position": {
+            "line": 43,
+            "col": 5
+          }
+        },
+        {
+          "op": "tuple_get",
+          "dst": {
+            "kind": "temp",
+            "type": "int",
+            "name": "t3"
+          },
+          "args": [
+            {
+              "kind": "temp",
+              "type": "tuple<int,int>",
+              "name": "t1"
+            },
+            {
+              "kind": "const",
+              "type": "int",
+              "value": 1
+            }
+          ],
+          "position": {
+            "line": 43,
+            "col": 5
+          }
+        },
+        {
+          "op": "copy",
+          "dst": {
+            "kind": "var",
+            "type": "int",
+            "name": "lo$28"
+          },
+          "args": [
+            {
+              "kind": "temp",
+              "type": "int",
+              "name": "t2"
+            }
+          ],
+          "position": {
+            "line": 43,
+            "col": 5
+          }
+        },
+        {
+          "op": "copy",
+          "dst": {
+            "kind": "var",
+            "type": "int",
+            "name": "hi$29"
+          },
+          "args": [
+            {
+              "kind": "temp",
+              "type": "int",
+              "name": "t3"
+            }
+          ],
+          "position": {
+            "line": 43,
+            "col": 5
+          }
+        },
+        {
+          "op": "binop",
+          "dst": {
+            "kind": "temp",
+            "type": "int",
+            "name": "t4"
+          },
+          "args": [
+            {
+              "kind": "var",
+              "type": "int",
+              "name": "lo$28"
+            },
+            {
+              "kind": "const",
+              "type": "int",
+              "value": 10
+            }
+          ],
+          "operator": "*",
+          "position": {
+            "line": 44,
+            "col": 17
+          }
+        },
+        {
+          "op": "binop",
+          "dst": {
+            "kind": "temp",
+            "type": "int",
+            "name": "t5"
+          },
+          "args": [
+            {
+              "kind": "temp",
+              "type": "int",
+              "name": "t4"
+            },
+            {
+              "kind": "var",
+              "type": "int",
+              "name": "hi$29"
+            }
+          ],
+          "operator": "+",
+          "position": {
+            "line": 44,
+            "col": 22
+          }
+        },
+        {
+          "op": "copy",
+          "dst": {
+            "kind": "var",
+            "type": "int",
+            "name": "result$27"
+          },
+          "args": [
+            {
+              "kind": "temp",
+              "type": "int",
+              "name": "t5"
+            }
+          ],
+          "position": {
+            "line": 44,
+            "col": 5
+          }
+        },
+        {
+          "op": "return",
+          "args": [
+            {
+              "kind": "var",
+              "type": "int",
+              "name": "result$27"
+            }
+          ],
+          "position": {
+            "line": 42,
+            "col": 1
+          }
+        }
+      ]
+    },
+    {
+      "name": "inspect",
+      "params": [
+        {
+          "kind": "var",
+          "type": "array<int>",
+          "name": "arr$30"
+        },
+        {
+          "kind": "var",
+          "type": "int",
+          "name": "n$31"
+        }
+      ],
+      "results": [
+        {
+          "kind": "var",
+          "type": "int",
+          "name": "old$32"
+        },
+        {
+          "kind": "var",
+          "type": "int",
+          "name": "changed$33"
+        }
+      ],
+      "contracts": {},
+      "instructions": [
+        {
+          "op": "call",
+          "dst": {
+            "kind": "temp",
+            "type": "array<int>",
+            "name": "t1"
+          },
+          "args": [
+            {
+              "kind": "var",
+              "type": "array<int>",
+              "name": "arr$30"
+            },
+            {
+              "kind": "var",
+              "type": "int",
+              "name": "n$31"
+            }
+          ],
+          "callee": "reverse",
+          "position": {
+            "line": 48,
+            "col": 12
+          }
+        },
+        {
+          "op": "copy",
+          "dst": {
+            "kind": "var",
+            "type": "array<int>",
+            "name": "copy$34"
+          },
+          "args": [
+            {
+              "kind": "temp",
+              "type": "array<int>",
+              "name": "t1"
+            }
+          ],
+          "position": {
+            "line": 48,
+            "col": 5
+          }
+        },
+        {
+          "op": "load_index",
+          "dst": {
+            "kind": "temp",
+            "type": "int",
+            "name": "t2"
+          },
+          "args": [
+            {
+              "kind": "var",
+              "type": "array<int>",
+              "name": "arr$30"
+            },
+            {
+              "kind": "const",
+              "type": "int",
+              "value": 0
+            }
+          ],
+          "position": {
+            "line": 49,
+            "col": 14
+          }
+        },
+        {
+          "op": "copy",
+          "dst": {
+            "kind": "var",
+            "type": "int",
+            "name": "old$32"
+          },
+          "args": [
+            {
+              "kind": "temp",
+              "type": "int",
+              "name": "t2"
+            }
+          ],
+          "position": {
+            "line": 49,
+            "col": 5
+          }
+        },
+        {
+          "op": "load_index",
+          "dst": {
+            "kind": "temp",
+            "type": "int",
+            "name": "t3"
+          },
+          "args": [
+            {
+              "kind": "var",
+              "type": "array<int>",
+              "name": "copy$34"
+            },
+            {
+              "kind": "const",
+              "type": "int",
+              "value": 0
+            }
+          ],
+          "position": {
+            "line": 50,
+            "col": 19
+          }
+        },
+        {
+          "op": "copy",
+          "dst": {
+            "kind": "var",
+            "type": "int",
+            "name": "changed$33"
+          },
+          "args": [
+            {
+              "kind": "temp",
+              "type": "int",
+              "name": "t3"
+            }
+          ],
+          "position": {
+            "line": 50,
+            "col": 5
+          }
+        },
+        {
+          "op": "return",
+          "args": [
+            {
+              "kind": "var",
+              "type": "int",
+              "name": "old$32"
+            },
+            {
+              "kind": "var",
+              "type": "int",
+              "name": "changed$33"
+            }
+          ],
+          "position": {
+            "line": 47,
+            "col": 1
+          }
+        }
+      ]
+    },
+    {
+      "name": "divide",
+      "params": [
+        {
+          "kind": "var",
+          "type": "int",
+          "name": "a$35"
+        },
+        {
+          "kind": "var",
+          "type": "int",
+          "name": "b$36"
+        }
+      ],
+      "results": [
+        {
+          "kind": "var",
+          "type": "int",
+          "name": "result$37"
+        }
+      ],
+      "contracts": {},
+      "instructions": [
+        {
+          "op": "binop",
+          "dst": {
+            "kind": "temp",
+            "type": "int",
+            "name": "t1"
+          },
+          "args": [
+            {
+              "kind": "var",
+              "type": "int",
+              "name": "a$35"
+            },
+            {
+              "kind": "var",
+              "type": "int",
+              "name": "b$36"
+            }
+          ],
+          "operator": "/",
+          "position": {
+            "line": 54,
+            "col": 14
+          }
+        },
+        {
+          "op": "return",
+          "args": [
+            {
+              "kind": "temp",
+              "type": "int",
+              "name": "t1"
+            }
+          ],
+          "position": {
+            "line": 54,
+            "col": 5
+          }
+        }
+      ]
+    },
+    {
+      "name": "at",
+      "params": [
+        {
+          "kind": "var",
+          "type": "array<int>",
+          "name": "arr$38"
+        },
+        {
+          "kind": "var",
+          "type": "int",
+          "name": "i$39"
+        }
+      ],
+      "results": [
+        {
+          "kind": "var",
+          "type": "int",
+          "name": "result$40"
+        }
+      ],
+      "contracts": {},
+      "instructions": [
+        {
+          "op": "load_index",
+          "dst": {
+            "kind": "temp",
+            "type": "int",
+            "name": "t1"
+          },
+          "args": [
+            {
+              "kind": "var",
+              "type": "array<int>",
+              "name": "arr$38"
+            },
+            {
+              "kind": "var",
+              "type": "int",
+              "name": "i$39"
+            }
+          ],
+          "position": {
+            "line": 58,
+            "col": 15
+          }
+        },
+        {
+          "op": "return",
+          "args": [
+            {
+              "kind": "temp",
+              "type": "int",
+              "name": "t1"
+            }
+          ],
+          "position": {
+            "line": 58,
+            "col": 5
+          }
+        }
+      ]
+    }
+  ]
+}

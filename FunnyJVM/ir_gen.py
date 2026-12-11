@@ -83,7 +83,7 @@ class Generator:
             case ast.Call(args=args):
                 values = tuple(self.expression(arg) for arg in args)
                 result = self.temp(node.inferred_type)
-                self.emit("array_len" if node.name == "len" else "call", dst=result,
+                self.emit("array_len" if node.name in {"len", "length"} else "call", dst=result,
                           args=values, callee=node.name, node=node)
             case ast.ArrayIndex(base=base, index=index):
                 args = (self.expression(base), self.expression(index))
@@ -163,7 +163,7 @@ class Generator:
                 if not self.closed():
                     self.emit("goto", target=start)
                 self.mark(end)
-            case ast.Assert() | ast.Assume():
+            case ast.Assert() | ast.Assume() | ast.LocalDecl():
                 pass
             case ast.Return(expr=expr):
                 if isinstance(expr, ast.TupleExpr):

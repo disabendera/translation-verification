@@ -1,0 +1,49 @@
+Local clean Git clone without build/cache: OK
+test_ast_golden (test_project.FrontendTests.test_ast_golden) ... ok
+test_cfg_and_optimization (test_project.FrontendTests.test_cfg_and_optimization) ... ok
+test_cli_frontend (test_project.FrontendTests.test_cli_frontend) ... ok
+test_desugaring_golden (test_project.FrontendTests.test_desugaring_golden) ... ok
+test_initialization_errors (test_project.FrontendTests.test_initialization_errors) ... ok
+test_local_inference (test_project.FrontendTests.test_local_inference) ... ok
+test_semantic_errors (test_project.FrontendTests.test_semantic_errors) ... ok
+test_syntax_errors (test_project.FrontendTests.test_syntax_errors) ... ok
+test_tokens_golden (test_project.FrontendTests.test_tokens_golden) ... ok
+test_abi_javap (test_project.JVMTests.test_abi_javap) ... ok
+test_cli (test_project.JVMTests.test_cli) ... ok
+test_exceptions_all_optimizations (test_project.JVMTests.test_exceptions_all_optimizations) ... ok
+test_results_all_optimizations (test_project.JVMTests.test_results_all_optimizations) ... ok
+test_runner_errors (test_project.JVMTests.test_runner_errors) ... ok
+test_runtime_defensive_copies_and_java_caller (test_project.JVMTests.test_runtime_defensive_copies_and_java_caller) ... ok
+test_wide_locals_and_large_constants (test_project.JVMTests.test_wide_locals_and_large_constants) ... ok
+test_annotation_scope_and_types (test_submission.MemoFrontendTests.test_annotation_scope_and_types) ... ok
+test_existing_golden_files (test_submission.MemoFrontendTests.test_existing_golden_files) ... ok
+test_length_alias_and_uses (test_submission.MemoFrontendTests.test_length_alias_and_uses) ... ok
+test_original_memo_examples (test_submission.MemoFrontendTests.test_original_memo_examples) ... ok
+test_defense_calls_arrays_and_tuples (test_submission.MemoJVMTests.test_defense_calls_arrays_and_tuples) ... ok
+test_predicates_and_quantifiers_are_not_executable (test_submission.MemoJVMTests.test_predicates_and_quantifiers_are_not_executable) ... ok
+test_sqrt_and_reverse_on_jvm (test_submission.MemoJVMTests.test_sqrt_and_reverse_on_jvm) ... ok
+
+----------------------------------------------------------------------
+Ran 23 tests in 52.787s
+
+OK
+
+tokens: build\defense-demo\tokens.json
+ast: build\defense-demo\ast.json
+tac: build\defense-demo\tac.json
+cfg: build\defense-demo\cfg.txt
+opt: build\defense-demo\opt.json
+compile: D:\Caches\Temp\funny-clean-clone-7ozoyuuk\clone\FunnyJVM\build\defense-demo\defense.class
+run main(16): 4
+run main(0): 0
+run bounds(16): [4, 5]
+run unpack(16): 45
+run reverse([1,2,3,4], 4): [4, 3, 2, 1]
+run inspect([1,2,3,4], 4): [1, 4]
+run divide: expected ArithmeticException (exit 2)
+run at: expected ArrayIndexOutOfBoundsException (exit 2)
+semantic error: error: cannot assign array<int> to int at 3:5
+OK
+
+After tests/demo: tracked files unchanged, generated build/cache ignored.
+No remote repository was modified.

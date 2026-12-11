@@ -2,7 +2,7 @@
 from ast_nodes import (
     Program, Binding, Function, Block, VarDecl, Assign, If, While,
     Assert, Assume, Return, ArrayIndex, BinaryOp, UnaryOp, Call, Ident, Int, Bool,
-    TupleExpr, TupleAssign, ArrayLiteral,
+    TupleExpr, TupleAssign, ArrayLiteral, Predicate, LocalDecl, Forall,
 )
 from errors import Position
 from funny_types import ArrayType, BOOL, INT
@@ -54,6 +54,7 @@ class Parser:
     def parse(self):
         start = position(self.tok)
         functions = []
+        predicates = []
         if self.tok.kind == "EOF":
             try:
                 self.fail("'FUNCTION'")
@@ -61,15 +62,19 @@ class Parser:
                 return Program(functions, position=start)
         while self.tok.kind != "EOF":
             try:
-                functions.append(self.parse_function())
+                definition = self.parse_function()
+                (predicates if isinstance(definition, Predicate) else functions).append(definition)
             except ParseError:
 
                 while self.tok.kind not in {"FUNCTION", "EOF"}:
                     self.advance()
-        return Program(functions, position=start)
+        if not functions and not self.errors:
+            self.errors.append(f"error: expected at least one function at {start.line}:{start.col}")
+        return Program(functions, predicates, position=start)
 
     def parse_function(self):
-        self.expect("FUNCTION")
+        if self.tok.kind == "FUNCTION":
+            self.advance()
         name = self.expect("IDENT")
         self.expect("(")
         params = []
@@ -79,6 +84,16 @@ class Parser:
                 self.advance()
                 params.append(self.parse_binding())
         self.expect(")")
+        if self.tok.kind == "=>":
+            self.advance()
+            body = self.parse_expr()
+            if self.tok.kind == ";":
+                self.advance()
+            return Predicate(name.lexeme, params, body, position=position(name))
+        requires = ensures = None
+        if self.tok.kind == "REQUIRES":
+            self.advance()
+            requires = self.parse_expr()
         self.expect("RETURNS")
         wrapped = self.tok.kind == "("
         if wrapped:
@@ -89,14 +104,23 @@ class Parser:
             returns.append(self.parse_binding())
         if wrapped:
             self.expect(")")
-        requires = ensures = None
-        if self.tok.kind == "REQUIRES":
+        if self.tok.kind == "REQUIRES" and requires is None:
             self.advance()
             requires = self.parse_expr()
         if self.tok.kind == "ENSURES":
             self.advance()
             ensures = self.parse_expr()
+        locals_ = []
+        if self.tok.kind == "USES":
+            self.advance()
+            while True:
+                binding = self.parse_binding()
+                locals_.append(LocalDecl(binding.name, binding.declared_type, position=binding.position))
+                if self.tok.kind != ",":
+                    break
+                self.advance()
         body = self.parse_block()
+        body.stmts[:0] = locals_
         return Function(name.lexeme, params, returns, requires, ensures, body, position=position(name))
 
     def parse_binding(self):
@@ -109,6 +133,10 @@ class Parser:
             lexeme = self.tok.lexeme
             if lexeme in SCALAR_TYPES:
                 self.advance()
+                if self.tok.kind == "[":
+                    self.advance()
+                    self.expect("]")
+                    return ArrayType(INT)
                 return SCALAR_TYPES[lexeme]
             if lexeme == "array":
                 self.advance()
@@ -288,6 +316,13 @@ class Parser:
             return Bool(token.kind == "TRUE", position=position(token))
         if self.tok.kind == "IDENT":
             name = self.advance()
+            if name.lexeme == "forall":
+                self.expect("(")
+                binding = self.parse_binding()
+                self.expect("|")
+                body = self.parse_expr()
+                self.expect(")")
+                return Forall(binding, body, position=position(name))
             if self.tok.kind == "(":
                 base = Call(name.lexeme, self.parse_arguments(), position=position(name))
             else:

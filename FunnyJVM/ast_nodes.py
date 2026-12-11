@@ -27,6 +27,8 @@ class Node:
             result["type"] = str(self.inferred_type)
         for item in fields(self):
             if item.name not in {"position", "inferred_type", "symbol"}:
+                if item.name == "predicates" and not getattr(self, item.name):
+                    continue
                 result[item.name] = convert(getattr(self, item.name))
         return result
 
@@ -39,6 +41,7 @@ class Expr(Node):
 @dataclass
 class Program(Node):
     functions: list[Function]
+    predicates: list[Predicate] = field(default_factory=list)
 
 
 @dataclass
@@ -55,6 +58,25 @@ class Function(Node):
     requires: Expr | None
     ensures: Expr | None
     body: Block
+
+
+@dataclass
+class Predicate(Node):
+    name: str
+    params: list[Binding]
+    body: Expr
+
+
+@dataclass
+class LocalDecl(Node):
+    name: str
+    declared_type: Type
+
+
+@dataclass
+class Forall(Expr):
+    binding: Binding
+    body: Expr
 
 
 @dataclass

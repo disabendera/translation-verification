@@ -1,0 +1,5 @@
+main() returns result: int {
+    value = 1;
+    value = [2, 3];
+    return value;
+}

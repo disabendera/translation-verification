@@ -218,7 +218,7 @@ def minimize(dfa):
 
 
 KEYWORDS = "function returns uses while if else true false not and or var".split()
-OPERATORS = "== != <= >= < > = , ; : ( ) [ ] { } + - * /".split()
+OPERATORS = "== != <= >= => < > = , ; : ( ) [ ] { } + - * / |".split()
 
 
 def funny_rules():

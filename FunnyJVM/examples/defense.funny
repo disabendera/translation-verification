@@ -1,0 +1,59 @@
+minus(a: int, b: int, c: int) =>
+(not(a >= b) or (a - b) * (a - b) <= c) and (not(a < b) or 0 <= c)
+
+main(n: int) requires n >= 0 and n <= 2147395599
+returns x: int
+ensures x * x <= n and (x + 1) * (x + 1) > n
+uses y: int {
+    x = 0;
+    y = 0;
+    while (y <= n)
+    invariant y == x * x and minus(x, 1, n) {
+        y = y + 2 * x + 1;
+        x = x + 1;
+    }
+    x = x - 1;
+}
+
+reverse(arr: int[], n: int)
+requires n == length(arr) and length(arr) > 0
+returns m: int[]
+ensures forall(j: int | not(0 <= j and j < n) or m[j] == arr[n - 1 - j])
+uses i: int, t: int {
+    m = arr;
+    i = 0;
+    while (i < n / 2)
+    invariant (forall(j: int | not(0 <= j and j < i) or
+        (m[j] == arr[n - 1 - j] and m[n - 1 - j] == arr[j]))
+        and forall(j: int | not(i <= j and j <= n - 1 - i) or m[j] == arr[j])
+        and i <= n / 2) {
+        t = m[i];
+        m[i] = m[n - 1 - i];
+        m[n - 1 - i] = t;
+        i = i + 1;
+    }
+}
+
+bounds(n: int) returns (lo: int, hi: int) {
+    lo = main(n);
+    hi = lo + 1;
+}
+
+unpack(n: int) returns result: int {
+    lo, hi = bounds(n);
+    result = lo * 10 + hi;
+}
+
+inspect(arr: int[], n: int) returns (old: int, changed: int) {
+    copy = reverse(arr, n);
+    old = arr[0];
+    changed = copy[0];
+}
+
+divide(a: int, b: int) returns result: int {
+    return a / b;
+}
+
+at(arr: int[], i: int) returns result: int {
+    return arr[i];
+}
